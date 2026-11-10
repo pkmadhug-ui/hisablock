@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HisabLock — Privacy Policy</title>
+<style>
+  :root{--bg:#f3f4fb;--card:#fff;--text:#1b1d2e;--muted:#5d6178;--accent:#5b4ff5;--line:#e7e8f2}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
+  header{background:linear-gradient(135deg,#5b4ff5,#8b5cf6 55%,#c06cf0);color:#fff;padding:36px 20px 56px}
+  header .in,main{max-width:780px;margin:0 auto}
+  header h1{margin:0;font-size:30px}
+  header p{margin:6px 0 0;opacity:.92}
+  main{padding:0 16px 48px;margin-top:-32px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 10px;margin-bottom:16px}
+  h2{font-size:20px;margin:0 0 6px}
+  h3{font-size:16px;margin:18px 0 4px}
+  p,li{color:#2b2e44}
+  .muted{color:var(--muted);font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .pill{display:inline-block;background:#efedff;color:var(--accent);border-radius:20px;padding:3px 10px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
+  a{color:var(--accent)}
+  nav{margin-top:14px}
+  nav a{color:#fff;font-weight:700;margin-right:14px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>🔐 HisabLock — Privacy Policy</h1>
+  <p>Effective: 10 November 2026 · App: HisabLock (com.hisablock.app)</p>
+  <nav><a href="#en">English</a><a href="#hi">हिन्दी</a></nav>
+</div></header>
+<main>
+
+<section id="en">
+  <h2>Short version</h2>
+  <p><span class="pill">No account</span><span class="pill">No servers</span><span class="pill">No ads</span><span class="pill">No tracking by us</span></p>
+  <p>HisabLock keeps everything you enter <b>on your own device</b>. We (the developer) never receive your expenses, EMIs, reminders,
+  notes or passwords — we have no server to send them to. Payments for HisabLock Pro are handled entirely by Google Play.</p>
+
+  <h3>1. What the app stores, and where</h3>
+  <table>
+    <tr><th>Data</th><th>Where</th><th>Protection</th></tr>
+    <tr><td>Expenses, categories, budget, EMIs</td><td>Only in the app's private storage on your phone</td><td>Android app sandbox (other apps cannot read it). Opens without a password by design.</td></tr>
+    <tr><td>Locker: notes, bank / card details, API keys, crypto wallets, logins</td><td>Only on your phone</td><td>Encrypted with AES-256-GCM using a key derived from your master password (PBKDF2-SHA256, 600,000 rounds). The password itself is never stored.</td></tr>
+    <tr><td>Reminders</td><td>Only on your phone</td><td>App private storage, so alarms can ring while the Locker is locked. Do not put secrets in reminders.</td></tr>
+    <tr><td>Backup files</td><td>Only where <b>you</b> save them (phone storage, Google Drive, etc.)</td><td>Fully encrypted. Only your master password can open them.</td></tr>
+  </table>
+
+  <h3>2. What we collect</h3>
+  <p><b>Nothing.</b> HisabLock has no sign-up, no analytics, no advertising and no crash-reporting service of ours. The app's screens are
+  technically blocked from reaching the internet: they can only load files that are inside the app.</p>
+
+  <h3>3. Google Play (payments)</h3>
+  <p>HisabLock Pro is an optional yearly subscription sold through <b>Google Play Billing</b>. Google processes the payment and your
+  payment details; the app only learns from Google Play, on your device, whether your subscription is active.
+  Google's billing library included in the app may send technical diagnostic information to Google.
+  Google's handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+  You can cancel the subscription at any time in Google Play → Payments &amp; subscriptions.</p>
+
+  <h3>4. Backups and cloud storage</h3>
+  <p>If you turn on auto-backup, the app writes an <b>encrypted</b> backup file to the location you pick (for example Google Drive).
+  That provider stores the file under its own privacy policy, but cannot read its contents without your master password.</p>
+
+  <h3>5. Permissions</h3>
+  <table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td>Notifications</td><td>To show your reminders.</td></tr>
+    <tr><td>Alarms &amp; reminders (exact alarms)</td><td>So reminders ring at the exact time you set (optional).</td></tr>
+    <tr><td>Run at startup</td><td>To re-schedule your reminders after the phone restarts.</td></tr>
+    <tr><td>Vibrate</td><td>For the reminder alarm.</td></tr>
+    <tr><td>Google Play billing, network access</td><td>Used by Google Play's billing library for purchases. Your app data is never sent.</td></tr>
+  </table>
+  <p class="muted">The app also blocks screenshots and hides its preview in the recent-apps screen, and clears copied passwords from the clipboard after 30 seconds.</p>
+
+  <h3>6. Your control and deleting data</h3>
+  <p>All data is yours. You can export it (encrypted backup or a CSV of expenses), and delete everything at any time in
+  Settings → Danger zone, or by uninstalling the app. Because we never hold a copy, we cannot restore it for you —
+  and <b>a forgotten master password cannot be reset</b>.</p>
+
+  <h3>7. Children</h3>
+  <p>HisabLock is not directed at children under 13.</p>
+
+  <h3>8. Changes and contact</h3>
+  <p>If this policy changes, the new version will be posted on this page with a new effective date.
+  Questions: <b>hisablock@gmail.com</b> · Developer: <b>Pankaj Gupta</b></p>
+</section>
+
+<section id="hi" lang="hi">
+  <h2>गोपनीयता नीति (हिन्दी)</h2>
+  <p><span class="pill">कोई अकाउंट नहीं</span><span class="pill">कोई सर्वर नहीं</span><span class="pill">कोई विज्ञापन नहीं</span><span class="pill">हम कोई ट्रैकिंग नहीं करते</span></p>
+  <p>HisabLock में आप जो कुछ भी डालते हैं, वह <b>सिर्फ़ आपके अपने फ़ोन पर</b> रहता है। हम (डेवलपर) आपके खर्चे, EMI, रिमाइंडर,
+  नोट्स या पासवर्ड कभी नहीं पाते — हमारे पास उन्हें भेजने के लिए कोई सर्वर ही नहीं है। HisabLock Pro का भुगतान पूरी तरह Google Play संभालता है।</p>
+
+  <h3>1. ऐप क्या रखता है और कहाँ</h3>
+  <ul>
+    <li><b>खर्चे, श्रेणियाँ, बजट, EMI:</b> सिर्फ़ फ़ोन में ऐप की निजी जगह पर। दूसरे ऐप इसे नहीं पढ़ सकते। यह हिस्सा जानबूझकर बिना पासवर्ड खुलता है।</li>
+    <li><b>लॉकर (नोट्स, बैंक/कार्ड, API keys, क्रिप्टो, लॉगिन):</b> सिर्फ़ फ़ोन पर, आपके मास्टर पासवर्ड से AES-256-GCM एन्क्रिप्शन में। पासवर्ड कहीं सेव नहीं होता।</li>
+    <li><b>रिमाइंडर:</b> सिर्फ़ फ़ोन पर, ऐप की निजी जगह में, ताकि लॉकर बंद होने पर भी अलार्म बजे। इनमें गुप्त बातें न लिखें।</li>
+    <li><b>बैकअप फ़ाइल:</b> सिर्फ़ वहाँ जहाँ <b>आप</b> सेव करें। पूरी तरह एन्क्रिप्टेड — सिर्फ़ आपका मास्टर पासवर्ड इसे खोल सकता है।</li>
+  </ul>
+
+  <h3>2. हम क्या इकट्ठा करते हैं</h3>
+  <p><b>कुछ नहीं।</b> कोई साइन-अप, एनालिटिक्स, विज्ञापन या हमारी कोई क्रैश-रिपोर्टिंग सेवा नहीं है। ऐप की स्क्रीन तकनीकी रूप से इंटरनेट तक पहुँच ही नहीं सकतीं।</p>
+
+  <h3>3. Google Play (भुगतान)</h3>
+  <p>HisabLock Pro एक वैकल्पिक सालाना सब्सक्रिप्शन है जो <b>Google Play Billing</b> से बिकता है। भुगतान और आपकी भुगतान जानकारी Google संभालता है;
+  ऐप को फ़ोन पर Google Play से सिर्फ़ यह पता चलता है कि आपका सब्सक्रिप्शन चालू है या नहीं। ऐप में शामिल Google की बिलिंग लाइब्रेरी
+  Google को तकनीकी जानकारी भेज सकती है — देखें <a href="https://policies.google.com/privacy">Google गोपनीयता नीति</a>।
+  Google Play → Payments &amp; subscriptions से कभी भी रद्द करें।</p>
+
+  <h3>4. बैकअप और क्लाउड</h3>
+  <p>ऑटो-बैकअप चालू करने पर ऐप आपकी चुनी हुई जगह (जैसे Google Drive) पर <b>एन्क्रिप्टेड</b> फ़ाइल लिखता है। क्लाउड कंपनी आपके पासवर्ड के बिना इसे पढ़ नहीं सकती।</p>
+
+  <h3>5. अनुमतियाँ</h3>
+  <p>नोटिफ़िकेशन (रिमाइंडर दिखाने के लिए), Alarms &amp; reminders (सही समय पर अलार्म, वैकल्पिक), फ़ोन चालू होने पर चलना (रिमाइंडर दोबारा सेट करने के लिए),
+  वाइब्रेशन (अलार्म के लिए), Google Play बिलिंग और नेटवर्क (सिर्फ़ Google की खरीदारी के लिए — आपका डेटा कभी नहीं भेजा जाता)।</p>
+
+  <h3>6. आपका नियंत्रण</h3>
+  <p>सारा डेटा आपका है। आप इसे एक्सपोर्ट कर सकते हैं और सेटिंग्स → ख़तरनाक विकल्प से या ऐप हटाकर सब मिटा सकते हैं।
+  हमारे पास कोई कॉपी नहीं होती, इसलिए हम इसे वापस नहीं ला सकते — और <b>भूला हुआ मास्टर पासवर्ड रीसेट नहीं हो सकता</b>।</p>
+
+  <h3>7. बच्चे</h3>
+  <p>HisabLock 13 साल से कम उम्र के बच्चों के लिए नहीं है।</p>
+
+  <h3>8. बदलाव और संपर्क</h3>
+  <p>नीति बदलने पर नया संस्करण इसी पेज पर नई तारीख़ के साथ डाला जाएगा। सवाल: <b>hisablock@gmail.com</b> · डेवलपर: <b>Pankaj Gupta</b></p>
+</section>
+
+</main>
+</body>
+</html>
