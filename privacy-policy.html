@@ -30,7 +30,7 @@
 <body>
 <header><div class="in">
   <h1>🔐 HisabLock — Privacy Policy</h1>
-  <p>Effective: 10 November 2026 · App: HisabLock (com.hisablock.app)</p>
+  <p>Effective: 12 November 2026 · App: HisabLock (com.hisablock.app)</p>
   <nav><a href="#en">English</a><a href="#hi">हिन्दी</a></nav>
 </div></header>
 <main>
@@ -45,7 +45,7 @@
   <table>
     <tr><th>Data</th><th>Where</th><th>Protection</th></tr>
     <tr><td>Expenses, categories, budget, EMIs</td><td>Only in the app's private storage on your phone</td><td>Android app sandbox (other apps cannot read it). Opens without a password by design.</td></tr>
-    <tr><td>Locker: notes, bank / card details, API keys, crypto wallets, logins</td><td>Only on your phone</td><td>Encrypted with AES-256-GCM using a key derived from your master password (PBKDF2-SHA256, 600,000 rounds). The password itself is never stored.</td></tr>
+    <tr><td>Locker: notes, bank / card details, API keys, crypto wallets, logins, documents (photos / PDFs you add)</td><td>Only on your phone</td><td>Encrypted with AES-256-GCM using a key derived from your master password (PBKDF2-SHA256, 600,000 rounds). The password itself is never stored.</td></tr>
     <tr><td>Reminders</td><td>Only on your phone</td><td>App private storage, so alarms can ring while the Locker is locked. Do not put secrets in reminders.</td></tr>
     <tr><td>Backup files</td><td>Only where <b>you</b> save them (phone storage, Google Drive, etc.)</td><td>Fully encrypted. Only your master password can open them.</td></tr>
   </table>
@@ -76,6 +76,16 @@
   </table>
   <p class="muted">The app also blocks screenshots and hides its preview in the recent-apps screen, and clears copied passwords from the clipboard after 30 seconds.</p>
 
+  <p><b>Documents.</b> Files you add to the Locker are chosen through Android's own file picker, and photos are taken by your phone's
+  camera app. HisabLock does not ask for camera, storage or microphone permission. Each document is encrypted on your phone and is never uploaded.</p>
+
+  <h3>In-app search helper (HisabLock Saathi)</h3>
+  <p>Saathi is a simple search helper inside the app. <b>It is not an AI.</b> It looks for known words in what you type (a month, a category,
+  "EMI", a name) and answers from the data already on your phone. It works offline, sends nothing anywhere, cannot add, change or delete
+  your data, and never shows a Locker password in the chat — Locker items open only after your master password.
+  The app does not use the microphone: if you speak instead of typing, that is your keyboard's voice-typing feature and is covered by
+  the keyboard provider's own privacy policy.</p>
+
   <h3>6. Your control and deleting data</h3>
   <p>All data is yours. You can export it (encrypted backup or a CSV of expenses), and delete everything at any time in
   Settings → Danger zone, or by uninstalling the app. Because we never hold a copy, we cannot restore it for you —
@@ -86,7 +96,7 @@
 
   <h3>8. Changes and contact</h3>
   <p>If this policy changes, the new version will be posted on this page with a new effective date.
-  Questions: <b>hisablock@gmail.com</b> · Developer: <b>Pankaj Gupta</b></p>
+  Questions: <b>hisablock@gmail.com</b> · Published by: <b>HisabLock</b></p>
 </section>
 
 <section id="hi" lang="hi">
@@ -98,7 +108,7 @@
   <h3>1. ऐप क्या रखता है और कहाँ</h3>
   <ul>
     <li><b>खर्चे, श्रेणियाँ, बजट, EMI:</b> सिर्फ़ फ़ोन में ऐप की निजी जगह पर। दूसरे ऐप इसे नहीं पढ़ सकते। यह हिस्सा जानबूझकर बिना पासवर्ड खुलता है।</li>
-    <li><b>लॉकर (नोट्स, बैंक/कार्ड, API keys, क्रिप्टो, लॉगिन):</b> सिर्फ़ फ़ोन पर, आपके मास्टर पासवर्ड से AES-256-GCM एन्क्रिप्शन में। पासवर्ड कहीं सेव नहीं होता।</li>
+    <li><b>लॉकर (नोट्स, बैंक/कार्ड, API keys, क्रिप्टो, लॉगिन, दस्तावेज़ यानी आपकी जोड़ी फ़ोटो/PDF):</b> सिर्फ़ फ़ोन पर, आपके मास्टर पासवर्ड से AES-256-GCM एन्क्रिप्शन में। पासवर्ड कहीं सेव नहीं होता।</li>
     <li><b>रिमाइंडर:</b> सिर्फ़ फ़ोन पर, ऐप की निजी जगह में, ताकि लॉकर बंद होने पर भी अलार्म बजे। इनमें गुप्त बातें न लिखें।</li>
     <li><b>बैकअप फ़ाइल:</b> सिर्फ़ वहाँ जहाँ <b>आप</b> सेव करें। पूरी तरह एन्क्रिप्टेड — सिर्फ़ आपका मास्टर पासवर्ड इसे खोल सकता है।</li>
   </ul>
@@ -119,6 +129,15 @@
   <p>नोटिफ़िकेशन (रिमाइंडर दिखाने के लिए), Alarms &amp; reminders (सही समय पर अलार्म, वैकल्पिक), फ़ोन चालू होने पर चलना (रिमाइंडर दोबारा सेट करने के लिए),
   वाइब्रेशन (अलार्म के लिए), Google Play बिलिंग और नेटवर्क (सिर्फ़ Google की खरीदारी के लिए — आपका डेटा कभी नहीं भेजा जाता)।</p>
 
+  <p><b>दस्तावेज़।</b> लॉकर में जोड़ी जाने वाली फ़ाइलें Android के अपने फ़ाइल पिकर से चुनी जाती हैं और फ़ोटो आपके फ़ोन का कैमरा ऐप लेता है।
+  HisabLock कैमरा, स्टोरेज या माइक्रोफ़ोन की अनुमति नहीं माँगता। हर दस्तावेज़ आपके फ़ोन पर एन्क्रिप्ट होता है और कभी अपलोड नहीं होता।</p>
+
+  <h3>ऐप का खोज सहायक (HisabLock साथी)</h3>
+  <p>साथी ऐप के अंदर एक सरल खोज सहायक है। <b>यह AI नहीं है।</b> यह आपके लिखे में जाने-पहचाने शब्द (महीना, श्रेणी, "EMI", कोई नाम) ढूँढकर
+  आपके फ़ोन पर पहले से मौजूद डेटा से जवाब देता है। यह ऑफ़लाइन चलता है, कहीं कुछ नहीं भेजता, आपका डेटा जोड़, बदल या हटा नहीं सकता,
+  और लॉकर का पासवर्ड चैट में कभी नहीं दिखाता — लॉकर की चीज़ें मास्टर पासवर्ड के बाद ही खुलती हैं।
+  ऐप माइक्रोफ़ोन इस्तेमाल नहीं करता: बोलकर लिखना आपके कीबोर्ड की सुविधा है और उस पर कीबोर्ड कंपनी की अपनी गोपनीयता नीति लागू होती है।</p>
+
   <h3>6. आपका नियंत्रण</h3>
   <p>सारा डेटा आपका है। आप इसे एक्सपोर्ट कर सकते हैं और सेटिंग्स → ख़तरनाक विकल्प से या ऐप हटाकर सब मिटा सकते हैं।
   हमारे पास कोई कॉपी नहीं होती, इसलिए हम इसे वापस नहीं ला सकते — और <b>भूला हुआ मास्टर पासवर्ड रीसेट नहीं हो सकता</b>।</p>
@@ -127,7 +146,7 @@
   <p>HisabLock 13 साल से कम उम्र के बच्चों के लिए नहीं है।</p>
 
   <h3>8. बदलाव और संपर्क</h3>
-  <p>नीति बदलने पर नया संस्करण इसी पेज पर नई तारीख़ के साथ डाला जाएगा। सवाल: <b>hisablock@gmail.com</b> · डेवलपर: <b>Pankaj Gupta</b></p>
+  <p>नीति बदलने पर नया संस्करण इसी पेज पर नई तारीख़ के साथ डाला जाएगा। सवाल: <b>hisablock@gmail.com</b> · प्रकाशक: <b>HisabLock</b></p>
 </section>
 
 </main>
