@@ -46,6 +46,7 @@
     <tr><th>Data</th><th>Where</th><th>Protection</th></tr>
     <tr><td>Expenses, categories, budget, EMIs</td><td>Only in the app's private storage on your phone</td><td>Android app sandbox (other apps cannot read it). Opens without a password by design.</td></tr>
     <tr><td>Locker: notes, bank / card details, API keys, crypto wallets, logins, documents (photos / PDFs you add)</td><td>Only on your phone</td><td>Encrypted with AES-256-GCM using a key derived from your master password (PBKDF2-SHA256, 600,000 rounds). The password itself is never stored.</td></tr>
+    <tr><td>Trips (group expenses) and bill photos</td><td>Only on your phone</td><td>App private storage (other apps cannot read it). Like your expenses they open without a password. Bill photos are shrunk copies kept only on this phone; they are not part of backups.</td></tr>
     <tr><td>Reminders</td><td>Only on your phone</td><td>App private storage, so alarms can ring while the Locker is locked. Do not put secrets in reminders.</td></tr>
     <tr><td>Backup files</td><td>Only where <b>you</b> save them (phone storage, Google Drive, etc.)</td><td>Fully encrypted. Only your master password can open them.</td></tr>
   </table>
@@ -72,19 +73,28 @@
     <tr><td>Alarms &amp; reminders (exact alarms)</td><td>So reminders ring at the exact time you set (optional).</td></tr>
     <tr><td>Run at startup</td><td>To re-schedule your reminders after the phone restarts.</td></tr>
     <tr><td>Vibrate</td><td>For the reminder alarm.</td></tr>
+    <tr><td>Microphone</td><td>Only when you tap the mic button, to type an expense by speaking. Asked once, at that first tap (optional).</td></tr>
     <tr><td>Google Play billing, network access</td><td>Used by Google Play's billing library for purchases. Your app data is never sent.</td></tr>
   </table>
   <p class="muted">The app also blocks screenshots and hides its preview in the recent-apps screen, and clears copied passwords from the clipboard after 30 seconds.</p>
 
   <p><b>Documents.</b> Files you add to the Locker are chosen through Android's own file picker, and photos are taken by your phone's
-  camera app. HisabLock does not ask for camera, storage or microphone permission. Each document is encrypted on your phone and is never uploaded.</p>
+  camera app. HisabLock does not ask for camera or storage permission. Each document is encrypted on your phone and is never uploaded.</p>
 
   <h3>In-app search helper (HisabLock Saathi)</h3>
   <p>Saathi is a simple search helper inside the app. <b>It is not an AI.</b> It looks for known words in what you type (a month, a category,
-  "EMI", a name) and answers from the data already on your phone. It works offline, sends nothing anywhere, cannot add, change or delete
-  your data, and never shows a Locker password in the chat — Locker items open only after your master password.
-  The app does not use the microphone: if you speak instead of typing, that is your keyboard's voice-typing feature and is covered by
-  the keyboard provider's own privacy policy.</p>
+  "EMI", a name) and answers from the data already on your phone. It sends none of your data anywhere, never changes or deletes your existing data, and never shows a Locker password in the chat — Locker items open only after your master password.
+  If you type or speak something like "chai 20, auto 50", Saathi shows the expenses it understood and saves them <b>only after you confirm</b>.</p>
+
+  <h3>Voice entry (microphone)</h3>
+  <p>If you tap the microphone button, HisabLock asks for the <b>microphone permission</b> (only then) and hands your voice to your phone's own speech-recognition
+  service, which turns it into text. Depending on your phone, that service (usually Google's) may process the audio online; this is covered by its own privacy policy.
+  HisabLock itself <b>does not record, store or upload your voice</b> and only receives the resulting text, which it uses on your phone to fill in an expense. The mic is
+  never listening unless you tapped the button, and it is switched off when you leave the app. If you never use the mic button, nothing is ever heard.</p>
+
+  <p><b>Trips and sharing.</b> The Trip / group split feature works with the names you type; there is no account and nobody else sees your trip. If you tap
+  "Share the hisaab", the text summary is handed to the Android share sheet and goes only to the app you choose (for example WhatsApp), under that app's own privacy policy.
+  Photos of bills are taken with your phone's camera app or picked from your gallery; HisabLock does not ask for camera or storage permission and does not upload them.</p>
 
   <h3>6. Your control and deleting data</h3>
   <p>All data is yours. You can export it (encrypted backup or a CSV of expenses), and delete everything at any time in
@@ -109,6 +119,7 @@
   <ul>
     <li><b>खर्चे, श्रेणियाँ, बजट, EMI:</b> सिर्फ़ फ़ोन में ऐप की निजी जगह पर। दूसरे ऐप इसे नहीं पढ़ सकते। यह हिस्सा जानबूझकर बिना पासवर्ड खुलता है।</li>
     <li><b>लॉकर (नोट्स, बैंक/कार्ड, API keys, क्रिप्टो, लॉगिन, दस्तावेज़ यानी आपकी जोड़ी फ़ोटो/PDF):</b> सिर्फ़ फ़ोन पर, आपके मास्टर पासवर्ड से AES-256-GCM एन्क्रिप्शन में। पासवर्ड कहीं सेव नहीं होता।</li>
+    <li><b>ट्रिप (ग्रुप खर्चे) और बिल की फ़ोटो:</b> सिर्फ़ आपके फ़ोन पर, ऐप की निजी जगह में (दूसरे ऐप नहीं पढ़ सकते)। खर्चों की तरह ये बिना पासवर्ड खुलते हैं। बिल की फ़ोटो छोटी की हुई कॉपी होती है जो सिर्फ़ इसी फ़ोन पर रहती है; बैकअप में शामिल नहीं होती।</li>
     <li><b>रिमाइंडर:</b> सिर्फ़ फ़ोन पर, ऐप की निजी जगह में, ताकि लॉकर बंद होने पर भी अलार्म बजे। इनमें गुप्त बातें न लिखें।</li>
     <li><b>बैकअप फ़ाइल:</b> सिर्फ़ वहाँ जहाँ <b>आप</b> सेव करें। पूरी तरह एन्क्रिप्टेड — सिर्फ़ आपका मास्टर पासवर्ड इसे खोल सकता है।</li>
   </ul>
@@ -127,16 +138,25 @@
 
   <h3>5. अनुमतियाँ</h3>
   <p>नोटिफ़िकेशन (रिमाइंडर दिखाने के लिए), Alarms &amp; reminders (सही समय पर अलार्म, वैकल्पिक), फ़ोन चालू होने पर चलना (रिमाइंडर दोबारा सेट करने के लिए),
-  वाइब्रेशन (अलार्म के लिए), Google Play बिलिंग और नेटवर्क (सिर्फ़ Google की खरीदारी के लिए — आपका डेटा कभी नहीं भेजा जाता)।</p>
+  वाइब्रेशन (अलार्म के लिए), माइक्रोफ़ोन (सिर्फ़ जब आप माइक बटन दबाएँ, वैकल्पिक), Google Play बिलिंग और नेटवर्क (सिर्फ़ Google की खरीदारी के लिए — आपका डेटा कभी नहीं भेजा जाता)।</p>
 
   <p><b>दस्तावेज़।</b> लॉकर में जोड़ी जाने वाली फ़ाइलें Android के अपने फ़ाइल पिकर से चुनी जाती हैं और फ़ोटो आपके फ़ोन का कैमरा ऐप लेता है।
-  HisabLock कैमरा, स्टोरेज या माइक्रोफ़ोन की अनुमति नहीं माँगता। हर दस्तावेज़ आपके फ़ोन पर एन्क्रिप्ट होता है और कभी अपलोड नहीं होता।</p>
+  HisabLock कैमरा या स्टोरेज की अनुमति नहीं माँगता। हर दस्तावेज़ आपके फ़ोन पर एन्क्रिप्ट होता है और कभी अपलोड नहीं होता।</p>
 
   <h3>ऐप का खोज सहायक (HisabLock साथी)</h3>
   <p>साथी ऐप के अंदर एक सरल खोज सहायक है। <b>यह AI नहीं है।</b> यह आपके लिखे में जाने-पहचाने शब्द (महीना, श्रेणी, "EMI", कोई नाम) ढूँढकर
-  आपके फ़ोन पर पहले से मौजूद डेटा से जवाब देता है। यह ऑफ़लाइन चलता है, कहीं कुछ नहीं भेजता, आपका डेटा जोड़, बदल या हटा नहीं सकता,
+  आपके फ़ोन पर पहले से मौजूद डेटा से जवाब देता है। यह आपका डेटा कहीं नहीं भेजता, आपका पुराना डेटा बदलता या हटाता नहीं,
   और लॉकर का पासवर्ड चैट में कभी नहीं दिखाता — लॉकर की चीज़ें मास्टर पासवर्ड के बाद ही खुलती हैं।
-  ऐप माइक्रोफ़ोन इस्तेमाल नहीं करता: बोलकर लिखना आपके कीबोर्ड की सुविधा है और उस पर कीबोर्ड कंपनी की अपनी गोपनीयता नीति लागू होती है।</p>
+  अगर आप "चाय 20, ऑटो 50" जैसा कुछ लिखें या बोलें, तो साथी जो खर्चे समझा उन्हें दिखाता है और <b>आपके पक्का करने के बाद ही</b> सेव करता है।</p>
+
+  <h3>आवाज़ से एंट्री (माइक्रोफ़ोन)</h3>
+  <p>माइक बटन दबाने पर HisabLock <b>माइक्रोफ़ोन की अनुमति</b> माँगता है (सिर्फ़ तभी) और आपकी आवाज़ आपके फ़ोन की अपनी स्पीच-रिकग्निशन सर्विस को देता है, जो उसे टेक्स्ट में बदलती है।
+  फ़ोन के अनुसार वह सर्विस (आम तौर पर Google की) आवाज़ ऑनलाइन प्रोसेस कर सकती है; उस पर उसकी अपनी गोपनीयता नीति लागू होती है।
+  HisabLock ख़ुद <b>आपकी आवाज़ रिकॉर्ड, सेव या अपलोड नहीं करता</b>, सिर्फ़ नतीजे का टेक्स्ट पाता है और उसे फ़ोन पर ही खर्चा भरने में इस्तेमाल करता है।
+  माइक तभी सुनता है जब आप बटन दबाएँ, और ऐप छोड़ते ही बंद हो जाता है। माइक बटन न दबाएँ तो कभी कुछ नहीं सुना जाता।</p>
+
+  <p><b>ट्रिप और शेयरिंग।</b> ट्रिप / ग्रुप हिसाब आपके लिखे नामों से चलता है; कोई अकाउंट नहीं है और आपका ट्रिप कोई और नहीं देखता। "हिसाब शेयर करें" दबाने पर टेक्स्ट सारांश Android की शेयर शीट को दिया जाता है और सिर्फ़ उसी ऐप (जैसे WhatsApp) तक जाता है जिसे आप चुनें, उस ऐप की अपनी गोपनीयता नीति के अनुसार।
+  बिल की फ़ोटो आपके फ़ोन के कैमरा ऐप से ली जाती है या गैलरी से चुनी जाती है; HisabLock कैमरा या स्टोरेज की अनुमति नहीं माँगता और उन्हें अपलोड नहीं करता।</p>
 
   <h3>6. आपका नियंत्रण</h3>
   <p>सारा डेटा आपका है। आप इसे एक्सपोर्ट कर सकते हैं और सेटिंग्स → ख़तरनाक विकल्प से या ऐप हटाकर सब मिटा सकते हैं।
