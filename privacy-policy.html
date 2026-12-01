@@ -47,6 +47,7 @@
     <tr><td>Expenses, categories, budget, EMIs</td><td>Only in the app's private storage on your phone</td><td>Android app sandbox (other apps cannot read it). Opens without a password by design.</td></tr>
     <tr><td>Locker: notes, bank / card details, API keys, crypto wallets, logins, documents (photos / PDFs you add)</td><td>Only on your phone</td><td>Encrypted with AES-256-GCM using a key derived from your master password (PBKDF2-SHA256, 600,000 rounds). The password itself is never stored.</td></tr>
     <tr><td>Trips (group expenses) and bill photos</td><td>Only on your phone</td><td>App private storage (other apps cannot read it). Like your expenses they open without a password. Bill photos are shrunk copies kept only on this phone; they are not part of backups.</td></tr>
+    <tr><td>Payment notes from notifications (optional, off by default)</td><td>Only on your phone</td><td>If you switch it on and allow Android's "Notification access", HisabLock reads notifications of a short fixed list of payment and bank apps (Google Pay, PhonePe, Paytm, BHIM, Amazon Pay and a few bank apps) and nothing else; SMS and messaging apps are not read. From a money-out notification it keeps only the amount, shop name, payment mode and time as a draft in app private storage until you press Add or Skip. The notification text itself is never stored. Nothing is uploaded.</td></tr>
     <tr><td>Reminders</td><td>Only on your phone</td><td>App private storage, so alarms can ring while the Locker is locked. Do not put secrets in reminders.</td></tr>
     <tr><td>Backup files</td><td>Only where <b>you</b> save them (phone storage, Google Drive, etc.)</td><td>Fully encrypted. Only your master password can open them.</td></tr>
   </table>
@@ -96,6 +97,8 @@
   "Share the hisaab", the text summary is handed to the Android share sheet and goes only to the app you choose (for example WhatsApp), under that app's own privacy policy.
   Photos of bills are taken with your phone's camera app or picked from your gallery; HisabLock does not ask for camera or storage permission and does not upload them.</p>
 
+  <p><b>Payment notifications (optional).</b> This feature is off until you turn it on in Settings and grant Notification access in Android. You can switch it off in HisabLock or withdraw access in Android settings at any time; pending drafts are deleted when you wipe the app's data. HisabLock has no internet permission, so this information cannot leave your phone.</p>
+
   <h3>6. Your control and deleting data</h3>
   <p>All data is yours. You can export it (encrypted backup or a CSV of expenses), and delete everything at any time in
   Settings → Danger zone, or by uninstalling the app. Because we never hold a copy, we cannot restore it for you —
@@ -120,6 +123,7 @@
     <li><b>खर्चे, श्रेणियाँ, बजट, EMI:</b> सिर्फ़ फ़ोन में ऐप की निजी जगह पर। दूसरे ऐप इसे नहीं पढ़ सकते। यह हिस्सा जानबूझकर बिना पासवर्ड खुलता है।</li>
     <li><b>लॉकर (नोट्स, बैंक/कार्ड, API keys, क्रिप्टो, लॉगिन, दस्तावेज़ यानी आपकी जोड़ी फ़ोटो/PDF):</b> सिर्फ़ फ़ोन पर, आपके मास्टर पासवर्ड से AES-256-GCM एन्क्रिप्शन में। पासवर्ड कहीं सेव नहीं होता।</li>
     <li><b>ट्रिप (ग्रुप खर्चे) और बिल की फ़ोटो:</b> सिर्फ़ आपके फ़ोन पर, ऐप की निजी जगह में (दूसरे ऐप नहीं पढ़ सकते)। खर्चों की तरह ये बिना पासवर्ड खुलते हैं। बिल की फ़ोटो छोटी की हुई कॉपी होती है जो सिर्फ़ इसी फ़ोन पर रहती है; बैकअप में शामिल नहीं होती।</li>
+    <li><b>पेमेंट नोटिफ़िकेशन से खर्चा (वैकल्पिक, शुरू में बंद):</b> आप इसे चालू करके Android की "Notification access" दें तभी HisabLock चुनिंदा पेमेंट और बैंक ऐप्स (Google Pay, PhonePe, Paytm, BHIM, Amazon Pay और कुछ बैंक ऐप्स) की नोटिफ़िकेशन पढ़ता है, और कुछ नहीं; SMS और मैसेजिंग ऐप्स नहीं पढ़े जाते। पैसे कटने वाली नोटिफ़िकेशन से सिर्फ़ रकम, दुकान का नाम, भुगतान का तरीका और समय ड्राफ़्ट के रूप में ऐप की निजी जगह में रखा जाता है, जब तक आप Add या Skip न दबाएँ। नोटिफ़िकेशन का पूरा टेक्स्ट कभी सेव नहीं होता। कुछ भी अपलोड नहीं होता।</li>
     <li><b>रिमाइंडर:</b> सिर्फ़ फ़ोन पर, ऐप की निजी जगह में, ताकि लॉकर बंद होने पर भी अलार्म बजे। इनमें गुप्त बातें न लिखें।</li>
     <li><b>बैकअप फ़ाइल:</b> सिर्फ़ वहाँ जहाँ <b>आप</b> सेव करें। पूरी तरह एन्क्रिप्टेड — सिर्फ़ आपका मास्टर पासवर्ड इसे खोल सकता है।</li>
   </ul>
@@ -157,6 +161,8 @@
 
   <p><b>ट्रिप और शेयरिंग।</b> ट्रिप / ग्रुप हिसाब आपके लिखे नामों से चलता है; कोई अकाउंट नहीं है और आपका ट्रिप कोई और नहीं देखता। "हिसाब शेयर करें" दबाने पर टेक्स्ट सारांश Android की शेयर शीट को दिया जाता है और सिर्फ़ उसी ऐप (जैसे WhatsApp) तक जाता है जिसे आप चुनें, उस ऐप की अपनी गोपनीयता नीति के अनुसार।
   बिल की फ़ोटो आपके फ़ोन के कैमरा ऐप से ली जाती है या गैलरी से चुनी जाती है; HisabLock कैमरा या स्टोरेज की अनुमति नहीं माँगता और उन्हें अपलोड नहीं करता।</p>
+
+  <p><b>पेमेंट नोटिफ़िकेशन (वैकल्पिक)।</b> ये सुविधा तब तक बंद है जब तक आप सेटिंग्स में चालू करके Android में Notification access न दें। आप इसे कभी भी HisabLock में बंद कर सकते हैं या Android सेटिंग्स में एक्सेस वापस ले सकते हैं; ऐप का डेटा मिटाने पर बचे हुए ड्राफ़्ट भी मिट जाते हैं। HisabLock के पास इंटरनेट अनुमति नहीं है, इसलिए ये जानकारी आपके फ़ोन से बाहर नहीं जा सकती।</p>
 
   <h3>6. आपका नियंत्रण</h3>
   <p>सारा डेटा आपका है। आप इसे एक्सपोर्ट कर सकते हैं और सेटिंग्स → ख़तरनाक विकल्प से या ऐप हटाकर सब मिटा सकते हैं।
