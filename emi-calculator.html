@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI calculator | HisabLock</title>
+<meta name="description" content="Free EMI calculator: monthly EMI, total interest and total payment.">
+<link rel="icon" href="icon-512.png">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="index.html">🔐 HisabLock</a><button id="lang" type="button">हिन्दी</button></nav>
+<div class="head"><h1  data-hi="EMI कैलकुलेटर">EMI calculator</h1><p  data-hi="महीने की EMI और कुल ब्याज देखें।">See your monthly EMI and total interest.</p></div>
+<div class="box">
+<label for="a" data-hi="लोन की रकम (₹)">Loan amount (₹)</label><input id="a" type="number" min="1" value="500000" inputmode="numeric">
+<label for="r" data-hi="ब्याज दर (% सालाना)">Interest rate (% per year)</label><input id="r" type="number" min="0" step="0.1" value="10.5" inputmode="decimal">
+<label for="m" data-hi="समय (महीने)">Time (months)</label><input id="m" type="number" min="1" value="60" inputmode="numeric">
+<div id="out" class="msg"></div>
+</div>
+<p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
+<footer><a href="index.html" data-hi="← सारे टूल">← All tools</a> · <a href="privacy-policy.html" data-hi="गोपनीयता नीति">Privacy policy</a></footer>
+</div>
+<script src="lang.js"></script>
+<script src="core.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function rs(n){return "₹"+Math.round(n).toLocaleString("en-IN")}
+function show(){var x=emiCalc(+$("a").value,$("r").value===""?NaN:+$("r").value,+$("m").value),o=$("out");o.classList.toggle("bad",!x);
+o.innerHTML=x?hlText("Monthly EMI","महीने की EMI")+": <span style='font-size:26px;display:block'>"+rs(x.emi)+"</span>"+hlText("Total interest","कुल ब्याज")+": "+rs(x.interest)+"<br>"+hlText("Total payment","कुल भुगतान")+": "+rs(x.total):hlText("Enter amount, rate and months.","रकम, ब्याज दर और महीने भरें।")}
+["a","r","m"].forEach(function(i){$(i).oninput=show});
+$("lang").addEventListener("click",show);show();
+</script>
+</body>
+</html>

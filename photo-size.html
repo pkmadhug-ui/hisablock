@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reduce photo size to 20 KB or 50 KB | HisabLock</title>
+<meta name="description" content="Reduce photo size to 20 KB, 50 KB or any size for online forms. Free, nothing uploaded.">
+<link rel="icon" href="icon-512.png">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="index.html">🔐 HisabLock</a><button id="lang" type="button">हिन्दी</button></nav>
+<div class="head"><h1  data-hi="फ़ोटो का साइज़ घटाएँ">Reduce photo size</h1><p  data-hi="फ़ोटो को 20 KB, 50 KB या किसी भी सीमा में लाएँ।">Make a photo fit 20 KB, 50 KB or any limit.</p></div>
+<div class="box">
+<label for="f" data-hi="फ़ोटो चुनें">Choose a photo</label><input id="f" type="file" accept="image/*">
+<label for="kb" data-hi="ज़्यादा से ज़्यादा साइज़ (KB)">Maximum size (KB)</label><input id="kb" type="number" min="5" value="50" list="sizes" inputmode="numeric"><datalist id="sizes"><option value="20"><option value="50"><option value="100"><option value="200"></datalist>
+<button id="go" class="btn" type="button" data-hi="साइज़ घटाएँ">Reduce size</button>
+<div id="out" class="msg hidden"></div>
+<img id="prev" class="hidden" alt="" style="max-width:100%;margin-top:14px;border-radius:12px">
+<a id="dl" class="btn hidden" download="photo-small.jpg" data-hi="⬇ डाउनलोड करें">⬇ Download</a>
+</div>
+<p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
+<footer><a href="index.html" data-hi="← सारे टूल">← All tools</a> · <a href="privacy-policy.html" data-hi="गोपनीयता नीति">Privacy policy</a></footer>
+</div>
+<script src="lang.js"></script>
+<script src="core.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function say(m,bad){var o=$("out");o.textContent=m;o.className="msg"+(bad?" bad":"")}
+function blob(c,q){return new Promise(function(r){c.toBlob(r,"image/jpeg",q)})}
+async function shrink(img,max){
+  var scale=1;
+  for(var round=0;round<20;round++){
+    var c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+    var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+    var lo=0.35,hi=0.95,best=null;
+    for(var i=0;i<7;i++){var q=(lo+hi)/2,b=await blob(c,q);if(b.size<=max){best=b;lo=q}else hi=q}
+    if(!best){var low=await blob(c,0.35);if(low.size<=max)best=low}
+    if(best)return{b:best,w:c.width,h:c.height};
+    scale*=0.82;
+  }
+  return null;
+}
+$("go").onclick=async function(){
+  $("dl").classList.add("hidden");$("prev").classList.add("hidden");
+  var file=$("f").files[0],kb=+$("kb").value;
+  if(!file)return say(hlText("Choose a photo first.","पहले फ़ोटो चुनें।"),true);
+  if(!(kb>=5))return say(hlText("Enter a size of 5 KB or more.","5 KB या उससे बड़ा साइज़ लिखें।"),true);
+  try{
+    var img=await createImageBitmap(file),res=await shrink(img,kb*1024);
+    if(!res)return say(hlText("Could not make it that small.","इतना छोटा नहीं हो पाया।"),true);
+    var url=URL.createObjectURL(res.b);$("prev").src=url;$("dl").href=url;$("dl").classList.remove("hidden");$("prev").classList.remove("hidden");
+    say(Math.round(file.size/1024)+" KB → "+(res.b.size/1024).toFixed(1)+" KB ("+res.w+" × "+res.h+")");
+  }catch(e){say(hlText("This file could not be opened as a photo.","यह फ़ाइल फ़ोटो की तरह नहीं खुली।"),true)}
+};
+</script>
+</body>
+</html>

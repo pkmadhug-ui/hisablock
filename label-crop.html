@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping label crop for Meesho, Amazon and Flipkart | HisabLock</title>
+<meta name="description" content="Crop shipping label PDFs for printing. Free, nothing uploaded.">
+<link rel="icon" href="icon-512.png">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="index.html">🔐 HisabLock</a><button id="lang" type="button">हिन्दी</button></nav>
+<div class="head"><h1  data-hi="शिपिंग लेबल क्रॉप">Shipping label crop</h1><p  data-hi="हर पन्ने से लेबल काटें, प्रिंट के लिए तैयार।">Cut the label out of every page, ready to print.</p></div>
+<div class="box">
+<label for="f" data-hi="अपनी लेबल PDF चुनें">Choose your label PDF</label><input id="f" type="file" accept="application/pdf,.pdf">
+<div id="work" class="hidden">
+<p style="margin-top:14px;color:#5d5886" data-hi="लेबल के चारों ओर खींचकर चुनें। हर पन्ने से वही हिस्सा कटेगा।">Drag around the label. The same area is cut from every page.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn alt" type="button" data-area="0,0,1,0.5" style="margin-top:10px" data-hi="ऊपर का आधा">Top half</button>
+<button class="btn alt" type="button" data-area="0,0,0.5,0.5" style="margin-top:10px" data-hi="ऊपर बायाँ चौथाई">Top left quarter</button>
+<button class="btn alt" type="button" data-area="0,0,1,1" style="margin-top:10px" data-hi="पूरा पन्ना">Whole page</button>
+</div>
+<canvas id="c" style="max-width:100%;display:block;margin-top:12px;border:2px solid #e4defd;border-radius:10px;touch-action:none;cursor:crosshair"></canvas>
+</div>
+<button id="go" class="btn" type="button" data-hi="सारे पन्ने काटें">Crop all pages</button>
+<div id="out" class="msg hidden"></div>
+<a id="dl" class="btn hidden" download="labels.pdf" data-hi="⬇ PDF डाउनलोड करें">⬇ Download PDF</a>
+</div>
+<p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
+<footer><a href="index.html" data-hi="← सारे टूल">← All tools</a> · <a href="privacy-policy.html" data-hi="गोपनीयता नीति">Privacy policy</a></footer>
+</div>
+<script src="lang.js"></script>
+<script src="core.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function say(m,bad){var o=$("out");o.textContent=m;o.className="msg"+(bad?" bad":"")}
+function offer(bytes){var b=new Blob([bytes],{type:"application/pdf"});$("dl").href=URL.createObjectURL(b);$("dl").classList.remove("hidden");return Math.round(b.size/1024)+" KB"}
+function openError(name){say(name+": "+hlText("could not open. It may be damaged or password protected.","नहीं खुली। फ़ाइल ख़राब या पासवर्ड वाली हो सकती है।"),true)}
+pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdf.worker.min.js";
+/* sel is kept as fractions of the page: x, y, w, h from the top left */
+var data=null,view=null,sel=null,base=document.createElement("canvas"),c=$("c");
+function paint(){
+  var g=c.getContext("2d");g.drawImage(base,0,0);if(!sel)return;
+  var x=sel[0]*c.width,y=sel[1]*c.height,w=sel[2]*c.width,h=sel[3]*c.height;
+  g.fillStyle="rgba(29,23,69,.5)";g.beginPath();g.rect(0,0,c.width,c.height);g.rect(x,y,w,h);g.fill("evenodd");g.strokeStyle="#ec4899";g.lineWidth=3;g.strokeRect(x,y,w,h);
+}
+function viewer(bytes){return pdfjsLib.getDocument({data:bytes.slice(),isEvalSupported:false}).promise}
+$("f").onchange=async function(){
+  var file=this.files[0];if(!file)return;
+  data=null;$("work").classList.add("hidden");$("dl").classList.add("hidden");$("out").className="msg hidden";
+  try{
+    var bytes=new Uint8Array(await file.arrayBuffer());
+    await PDFLib.PDFDocument.load(bytes);
+    view=await viewer(bytes);
+    var p=await view.getPage(1),v=p.getViewport({scale:1}),vp=p.getViewport({scale:900/Math.max(v.width,v.height)});
+    base.width=c.width=Math.round(vp.width);base.height=c.height=Math.round(vp.height);
+    await p.render({canvasContext:base.getContext("2d"),viewport:vp}).promise;
+    data=bytes;sel=sel||[0,0,1,0.5];$("work").classList.remove("hidden");paint();
+  }catch(e){openError(file.name)}
+};
+var start=null;
+function at(e){var r=c.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
+c.onpointerdown=function(e){start=at(e);c.setPointerCapture(e.pointerId)};
+c.onpointermove=function(e){if(!start)return;var p=at(e);sel=[Math.min(start[0],p[0]),Math.min(start[1],p[1]),Math.abs(p[0]-start[0]),Math.abs(p[1]-start[1])];$("dl").classList.add("hidden");paint()};
+c.onpointerup=c.onpointercancel=function(){start=null};
+document.querySelectorAll("[data-area]").forEach(function(b){b.onclick=function(){sel=b.dataset.area.split(",").map(Number);$("dl").classList.add("hidden");paint()}});
+$("go").onclick=async function(){
+  $("dl").classList.add("hidden");
+  if(!data)return say(hlText("Choose a PDF first.","पहले PDF चुनें।"),true);
+  if(!sel||sel[2]<0.05||sel[3]<0.05)return say(hlText("Select a bigger area on the page.","पन्ने पर थोड़ा बड़ा हिस्सा चुनें।"),true);
+  var doc=await PDFLib.PDFDocument.load(data),pages=doc.getPages();
+  for(var i=0;i<pages.length;i++){
+    /* pdf.js turns screen fractions into PDF points, also for rotated pages */
+    var vp=(await view.getPage(i+1)).getViewport({scale:1});
+    var a=vp.convertToPdfPoint(sel[0]*vp.width,sel[1]*vp.height),b=vp.convertToPdfPoint((sel[0]+sel[2])*vp.width,(sel[1]+sel[3])*vp.height);
+    var x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]);
+    pages[i].setMediaBox(x,y,w,h);pages[i].setCropBox(x,y,w,h);pages[i].setTrimBox(x,y,w,h);pages[i].setBleedBox(x,y,w,h);pages[i].setArtBox(x,y,w,h);
+  }
+  var size=offer(await doc.save());
+  say(pages.length+hlText(" labels ready, "," लेबल तैयार, ")+size);
+};
+</script>
+</body>
+</html>

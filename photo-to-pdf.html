@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo to PDF | HisabLock</title>
+<meta name="description" content="Crop bill photos and save them as one PDF. Free, nothing uploaded.">
+<link rel="icon" href="icon-512.png">
+<link rel="stylesheet" href="tool.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="index.html">🔐 HisabLock</a><button id="lang" type="button">हिन्दी</button></nav>
+<div class="head"><h1  data-hi="फ़ोटो से PDF">Photo to PDF</h1><p  data-hi="बिल की फ़ोटो क्रॉप करें और एक PDF बनाएँ।">Crop your bill photos and save them as one PDF.</p></div>
+<div class="box">
+<label for="f" data-hi="एक या ज़्यादा फ़ोटो चुनें">Choose one or more photos</label><input id="f" type="file" accept="image/*" multiple>
+<p id="hint" class="hidden" style="margin-top:14px;color:#5d5886" data-hi="क्रॉप करने के लिए फ़ोटो पर उँगली या माउस खींचकर हिस्सा चुनें।">To crop, drag on a photo around the part you want.</p>
+<div id="list"></div>
+<button id="go" class="btn" type="button" data-hi="PDF बनाएँ">Make PDF</button>
+<div id="out" class="msg hidden"></div>
+<a id="dl" class="btn hidden" download="hisablock.pdf" data-hi="⬇ PDF डाउनलोड करें">⬇ Download PDF</a>
+</div>
+<p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
+<footer><a href="index.html" data-hi="← सारे टूल">← All tools</a> · <a href="privacy-policy.html" data-hi="गोपनीयता नीति">Privacy policy</a></footer>
+</div>
+<script src="lang.js"></script>
+<script src="core.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},items=[];
+function say(m,bad){var o=$("out");o.textContent=m;o.className="msg"+(bad?" bad":"")}
+function paint(it){var g=it.c.getContext("2d");g.drawImage(it.img,0,0,it.c.width,it.c.height);var s=it.sel;if(!s)return;
+  g.fillStyle="rgba(29,23,69,.55)";g.beginPath();g.rect(0,0,it.c.width,it.c.height);g.rect(s.x,s.y,s.w,s.h);g.fill("evenodd");g.strokeStyle="#ec4899";g.lineWidth=3;g.strokeRect(s.x,s.y,s.w,s.h)}
+function add(img){
+  var wrap=document.createElement("div");wrap.style.marginTop="14px";
+  var c=document.createElement("canvas"),k=Math.min(1,640/img.width,640/img.height);c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.style.cssText="max-width:100%;display:block;border-radius:12px;touch-action:none;cursor:crosshair";
+  var it={img:img,c:c,sel:null},start=null;
+  function at(e){var r=c.getBoundingClientRect();return{x:Math.max(0,Math.min(c.width,(e.clientX-r.left)*c.width/r.width)),y:Math.max(0,Math.min(c.height,(e.clientY-r.top)*c.height/r.height))}}
+  c.onpointerdown=function(e){start=at(e);it.sel=null;c.setPointerCapture(e.pointerId);paint(it)};
+  c.onpointermove=function(e){if(!start)return;var p=at(e);it.sel={x:Math.min(start.x,p.x),y:Math.min(start.y,p.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};paint(it)};
+  c.onpointerup=c.onpointercancel=function(){start=null;if(it.sel&&(it.sel.w<20||it.sel.h<20))it.sel=null;paint(it)};
+  var del=document.createElement("button");del.type="button";del.className="btn alt";del.style.marginTop="8px";del.textContent="✕";del.setAttribute("aria-label","Remove photo");
+  del.onclick=function(){items.splice(items.indexOf(it),1);wrap.remove()};
+  wrap.append(c,del);$("list").append(wrap);items.push(it);paint(it);
+}
+$("f").onchange=async function(){
+  for(var file of this.files){try{add(await createImageBitmap(file))}catch(e){say(hlText("Could not open ","नहीं खुली: ")+file.name,true)}}
+  this.value="";if(items.length)$("hint").classList.remove("hidden");
+};
+function jpegOf(it){
+  var s=it.sel,k=it.img.width/it.c.width;
+  var x=s?s.x*k:0,y=s?s.y*k:0,w=s?s.w*k:it.img.width,h=s?s.h*k:it.img.height;
+  var z=Math.min(1,2000/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.round(w*z);c.height=Math.round(h*z);
+  var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(it.img,x,y,w,h,0,0,c.width,c.height);
+  return new Promise(function(done){c.toBlob(async function(b){done({jpeg:new Uint8Array(await b.arrayBuffer()),w:c.width,h:c.height})},"image/jpeg",0.85)});
+}
+$("go").onclick=async function(){
+  $("dl").classList.add("hidden");
+  if(!items.length)return say(hlText("Choose a photo first.","पहले फ़ोटो चुनें।"),true);
+  var pages=[];for(var it of items)pages.push(await jpegOf(it));
+  var pdf=new Blob([jpegsToPdf(pages)],{type:"application/pdf"});
+  $("dl").href=URL.createObjectURL(pdf);$("dl").classList.remove("hidden");
+  say(pages.length+hlText(" page PDF ready, "," पन्ने की PDF तैयार, ")+Math.round(pdf.size/1024)+" KB");
+};
+</script>
+</body>
+</html>

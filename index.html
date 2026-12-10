@@ -3,35 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HisabLock — Expense tracker, EMI manager & password locker</title>
-<meta name="description" content="HisabLock: expenses, EMI tracker and an encrypted password locker that keeps everything on your own phone.">
+<title>HisabLock — free bill, PDF and photo tools, and an expense app</title>
+<meta name="description" content="Free tools to crop bills, make PDFs, reduce photo size and calculate EMI. Files stay on your device.">
 <link rel="icon" href="icon-512.png">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:#fff;
-    background:radial-gradient(circle at 20% 15%,#7a5cff 0,#5b4ff5 35%,#3a2a9e 75%,#24186b 100%);display:flex;align-items:center;justify-content:center;padding:24px}
-  .card{max-width:560px;width:100%;text-align:center}
-  img{width:120px;height:120px;border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-  h1{font-size:42px;margin:18px 0 4px}
-  .tag{font-size:19px;opacity:.95;margin:0 0 22px}
-  .chips span{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:6px 14px;margin:4px;font-weight:600;font-size:14px}
-  .links{margin-top:28px}
-  .links a{display:inline-block;background:#fff;color:#4a3fe0;font-weight:800;text-decoration:none;border-radius:14px;padding:12px 20px;margin:6px}
-  footer{margin-top:26px;font-size:14px;opacity:.85}
-  footer a{color:#fff}
+:root{color-scheme:light;--ink:#1d1745;--mut:#5d5886;--v:#6a4cf5;--p:#ec4899}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fbfaff;color:var(--ink);line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--v),var(--p));display:grid;place-items:center;font-style:normal;font-size:19px;box-shadow:0 8px 18px rgba(106,76,245,.35)}
+.links{display:flex;gap:24px;color:var(--mut);font-weight:600;font-size:15px}
+.btn{display:inline-block;border-radius:14px;padding:12px 22px;font-weight:700;text-decoration:none;font-size:15px}
+.b1{background:linear-gradient(135deg,var(--v),var(--p));color:#fff;box-shadow:0 10px 24px rgba(180,70,200,.32)}
+.b2{background:#fff;color:var(--v);border:2px solid #e4defd}
+.hero{position:relative;overflow:hidden;border-radius:32px;background:linear-gradient(125deg,#ece6ff 0%,#ffe6f3 55%,#fff0dd 100%);padding:48px 44px;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center}
+.pill{display:inline-block;background:#fff;border-radius:30px;padding:7px 15px;font-size:13px;font-weight:700;color:#0f8a5f;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+h1{font-size:46px;line-height:1.12;margin:16px 0 12px;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--v),var(--p),#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;margin-bottom:24px;max-width:480px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.art{position:relative;height:290px}
+.sheet{position:absolute;background:#fff;border-radius:18px;box-shadow:0 22px 45px rgba(70,40,140,.18);padding:18px;width:190px}
+.s1{left:6px;top:16px;transform:rotate(-8deg)}
+.s2{right:4px;top:62px;transform:rotate(6deg)}
+.ln{height:9px;border-radius:6px;background:#ece9f8;margin:9px 0}
+.bars{height:52px;margin-top:12px;background:repeating-linear-gradient(90deg,#1d1745 0 3px,transparent 3px 6px,#1d1745 6px 7px,transparent 7px 11px);border-radius:3px}
+.crop{border:3px dashed var(--p);border-radius:14px;padding:10px}
+.tag{position:absolute;background:#fff;border-radius:16px;padding:10px 15px;font-weight:800;font-size:14px;box-shadow:0 14px 30px rgba(70,40,140,.18);animation:f 3.4s ease-in-out infinite}
+.t1{left:40px;bottom:6px;color:#0f8a5f}.t2{right:16px;top:6px;color:#e0562b;animation-delay:1.2s}
+@keyframes f{50%{transform:translateY(-9px)}}
+h2{font-size:27px;margin:46px 0 4px}
+.sub{color:var(--mut);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--bg);border-radius:24px;padding:22px;transition:.22s;position:relative;border:1px solid rgba(255,255,255,.8)}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(70,40,140,.16)}
+.ic{width:56px;height:56px;border-radius:18px;background:var(--c);display:grid;place-items:center;font-size:27px;box-shadow:0 10px 20px rgba(0,0,0,.13);margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:4px}
+.card p{color:var(--mut);font-size:14px}
+.card b{display:inline-block;margin-top:12px;font-size:14px;color:var(--t)}
+.new{position:absolute;right:16px;top:16px;background:#fff;color:#d6336c;font-size:11px;font-weight:800;border-radius:20px;padding:4px 10px}
+.safe{margin-top:44px;border-radius:26px;background:#e5fbf0;padding:24px 28px;display:flex;gap:18px;align-items:center}
+.safe .ic{--c:#16b378;margin:0;flex:none}
+.app{margin-top:26px;border-radius:30px;background:linear-gradient(130deg,#6a4cf5,#a855f7 50%,#ec4899);color:#fff;padding:36px 44px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center}
+.app h2{margin:0 0 8px;font-size:30px}
+.app p{opacity:.95;margin-bottom:18px}
+.chips span{display:inline-block;background:rgba(255,255,255,.2);border-radius:30px;padding:6px 13px;margin:0 6px 8px 0;font-size:13px;font-weight:700}
+.white{background:#fff;color:#5b3ee0}
+.phone{justify-self:center;position:relative;width:208px;background:#1d1745;border-radius:30px;padding:7px;border:3px solid #cfc6ff;box-shadow:0 26px 50px rgba(30,10,80,.35);transform:rotate(4deg)}
+.phone img{display:block;width:100%;border-radius:23px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:30px 0}
+@media(max-width:760px){.hero,.app{grid-template-columns:1fr;padding:28px 22px}h1{font-size:33px}.links{display:none}}
+.acts{display:flex;gap:10px;align-items:center}
+#lang{font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:#fff;color:#6a4cf5;border:2px solid #e4defd;border-radius:14px;padding:10px 16px}
+.ad{margin:36px auto 0;max-width:728px;text-align:center;color:#8d89ad}
+.ad small{font-size:11px;display:block;margin-bottom:4px}
+.ad div{height:90px;border:2px dashed #d9d4f2;border-radius:14px;display:grid;place-items:center;font-size:13px;background:#fff}
+.ad+.safe{margin-top:30px}
+a.card{text-decoration:none;color:inherit;display:block}
+.soon{opacity:.62}
+.soon:hover{transform:none;box-shadow:none}
+.links a,footer a{color:inherit;text-decoration:none}
+.ad[hidden]{display:none}
+.ad[hidden]+.safe{margin-top:44px}
 </style>
 </head>
 <body>
-  <div class="card">
-    <img src="icon-512.png" alt="HisabLock icon">
-    <h1>HisabLock</h1>
-    <p class="tag">Expenses · EMI · Password Locker</p>
-    <div class="chips"><span>🔐 AES-256</span><span>📱 Data stays on your phone</span><span>🚫 No ads, no account</span><span>🌐 9 languages</span></div>
-    <div class="links">
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="privacy-policy.html#hi">गोपनीयता नीति</a>
+<div class="wrap">
+  <nav>
+    <div class="logo"><i>🔐</i>HisabLock</div>
+    <div class="links"><a href="#tools">Free tools</a><a href="#app">App</a><a href="privacy-policy.html">Privacy</a></div>
+    <div class="acts"><button id="lang" type="button">हिन्दी</button><a class="btn b1" href="#app">📱 Get the app</a></div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="pill">✅ 100% free · no sign up</span>
+      <h1>Bills, labels and PDFs,<br><span>done in seconds.</span></h1>
+      <p>Your files never leave your computer. Crop, convert and resize right in your browser.</p>
+      <div class="row"><a class="btn b1" href="label-crop.html">✂️ Crop shipping label</a><a class="btn b2" href="#tools">See all tools</a></div>
     </div>
-    <footer>Contact: <a href="mailto:hisablock@gmail.com">hisablock@gmail.com</a></footer>
+    <div class="art">
+      <div class="sheet s1"><div class="ln" style="width:60%;background:#d9d0ff"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:45%;background:#ffd3e6"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+      <div class="sheet s2"><div class="crop"><div class="ln" style="width:70%;background:#c9bcff"></div><div class="ln"></div><div class="ln" style="width:55%"></div><div class="bars"></div></div></div>
+      <div class="tag t1">✅ Label ready</div>
+      <div class="tag t2">📄 PDF</div>
+    </div>
+  </section>
+
+  <h2 id="tools">Free tools</h2>
+  <p class="sub">Pick one, drop your file, download. That's it.</p>
+  <div class="grid">
+    <a class="card" href="label-crop.html" style="--bg:#ffeaf4;--c:linear-gradient(135deg,#ec4899,#f472b6);--t:#c2257a"><span class="new">POPULAR</span><div class="ic">✂️</div><h3>Shipping label crop</h3><p>Meesho, Amazon and Flipkart labels, ready to print.</p><b>Open tool →</b></a>
+    <a class="card" href="photo-to-pdf.html" style="--bg:#eee9ff;--c:linear-gradient(135deg,#6a4cf5,#9b82ff);--t:#5436d6"><div class="ic">🖼️</div><h3>Photo to PDF</h3><p>Crop a bill photo and save it as a clean PDF.</p><b>Open tool →</b></a>
+    <a class="card" href="merge-pdf.html" style="--bg:#e5f3ff;--c:linear-gradient(135deg,#0ea5e9,#60c8ff);--t:#0670a8"><div class="ic">📚</div><h3>Merge PDF</h3><p>Join many PDF files into one.</p><b>Open tool →</b></a>
+    <a class="card" href="split-pdf.html" style="--bg:#fff0e2;--c:linear-gradient(135deg,#f97316,#fbab5e);--t:#c2540a"><div class="ic">🪓</div><h3>Split PDF</h3><p>Take out only the pages you need.</p><b>Open tool →</b></a>
+    <a class="card" href="photo-size.html" style="--bg:#e5fbf0;--c:linear-gradient(135deg,#10b981,#4fd8a8);--t:#08805a"><div class="ic">🗜️</div><h3>Reduce photo size</h3><p>20 KB or 50 KB, for online forms.</p><b>Open tool →</b></a>
+    <a class="card" href="emi-calculator.html" style="--bg:#fff8d9;--c:linear-gradient(135deg,#eab308,#fbd34d);--t:#946c00"><div class="ic">🧮</div><h3>EMI calculator</h3><p>Monthly EMI and total interest at a glance.</p><b>Open tool →</b></a>
   </div>
+
+  <div class="ad" hidden><small>Advertisement</small><div>Ad space</div></div>
+
+  <div class="safe"><div class="ic">🛡️</div><div><h3>Your files stay with you</h3><p style="color:#31705a">Nothing is uploaded to any server. Every tool runs inside your browser.</p></div></div>
+
+  <section class="app" id="app">
+    <div>
+      <h2>Your daily accounts, on your phone</h2>
+      <p>Expenses, EMI reminders, trip planner and a password locker in one app.</p>
+      <div class="chips"><span>💸 Expenses</span><span>🏦 EMI</span><span>🧳 Trips</span><span>🔐 Locker</span></div>
+      <a class="btn white" href="https://play.google.com/store/apps/details?id=com.hisablock.app">▶ Get it on Google Play</a>
+    </div>
+    <div class="phone"><img alt="HisabLock app home screen" src="app-en.png"></div>
+  </section>
+
+  <footer>HisabLock · <a href="privacy-policy.html">Privacy policy</a> · hisablock@gmail.com</footer>
+</div>
+<script>
+(function(){
+var T={".ad small":["विज्ञापन"],".ad div":["विज्ञापन की जगह"],".links a":["मुफ़्त टूल","ऐप","गोपनीयता"],"nav .btn":["📱 ऐप पाएँ"],".pill":["✅ पूरी तरह मुफ़्त · साइन अप नहीं"],"h1":["बिल, लेबल और PDF का काम,<br><span>कुछ ही सेकंड में।</span>"],".hero p":["आपकी फ़ाइलें आपके कंप्यूटर से बाहर नहीं जातीं। क्रॉप, कन्वर्ट और साइज़ बदलना, सब ब्राउज़र में ही।"],".hero .btn":["✂️ शिपिंग लेबल काटें","सारे टूल देखें"],".t1":["✅ लेबल तैयार"],"#tools":["मुफ़्त टूल"],".sub":["टूल चुनें, फ़ाइल डालें, डाउनलोड करें। बस हो गया।"],".new":["लोकप्रिय"],".card h3":["शिपिंग लेबल क्रॉप","फ़ोटो से PDF","PDF जोड़ें","PDF अलग करें","फ़ोटो का साइज़ घटाएँ","EMI कैलकुलेटर"],".card p":["Meesho, Amazon और Flipkart के लेबल, प्रिंट के लिए तैयार।","बिल की फ़ोटो क्रॉप करें और साफ़ PDF बनाएँ।","कई PDF फ़ाइलों को एक में जोड़ें।","सिर्फ़ ज़रूरी पन्ने निकालें।","ऑनलाइन फ़ॉर्म के लिए 20 KB या 50 KB।","महीने की EMI और कुल ब्याज एक नज़र में।"],".card b":["टूल खोलें →","टूल खोलें →","टूल खोलें →","टूल खोलें →","टूल खोलें →","टूल खोलें →"],".safe h3":["आपकी फ़ाइलें आपके पास ही रहती हैं"],".safe p":["कुछ भी किसी सर्वर पर अपलोड नहीं होता। हर टूल आपके ब्राउज़र में ही चलता है।"],".app h2":["रोज़ का हिसाब, फ़ोन में"],".app p":["खर्चे, EMI रिमाइंडर, ट्रिप प्लानर और पासवर्ड लॉकर, सब एक ऐप में।"],".chips span":["💸 खर्चे","🏦 EMI","🧳 ट्रिप","🔐 लॉकर"],".white":["▶ Google Play से डाउनलोड करें"],"footer":["HisabLock · <a href=\"privacy-policy.html\">गोपनीयता नीति</a> · hisablock@gmail.com"]},HI_IMG="app-hi.png";
+var img=document.querySelector(".phone img"),EN_IMG=img.src,btn=document.getElementById("lang"),en=[];
+Object.keys(T).forEach(function(q){document.querySelectorAll(q).forEach(function(el,i){if(T[q][i]!=null)en.push([el,el.innerHTML,T[q][i]])})});
+function set(l){var h=l==="hi";en.forEach(function(r){r[0].innerHTML=h?r[2]:r[1]});img.src=h?HI_IMG:EN_IMG;btn.textContent=h?"English":"हिन्दी";document.documentElement.lang=l;try{localStorage.setItem("hl.lang",l)}catch(e){}}
+btn.onclick=function(){set(document.documentElement.lang==="hi"?"en":"hi")};
+var s="";try{s=localStorage.getItem("hl.lang")}catch(e){}
+if(location.hash==="#hi"||(s==="hi"&&location.hash!=="#en"))set("hi");
+})();
+</script>
 </body>
 </html>
