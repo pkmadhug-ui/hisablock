@@ -2,101 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shipping label crop for Meesho, Amazon and Flipkart | HisabLock</title>
-<meta name="description" content="Crop shipping label PDFs for printing. Free, nothing uploaded.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shipping label crop for Flipkart, Meesho and Amazon | HisabLock</title>
+<meta name="description" content="Auto crop Flipkart, Meesho and Amazon shipping labels and print 4, 2 or 1 per A4 or on 4x6 thermal. Free, nothing uploaded.">
 <link rel="canonical" href="https://hisablock.in/label-crop.html">
-<meta property="og:title" content="Shipping label crop for Meesho, Amazon and Flipkart | HisabLock">
-<meta property="og:description" content="Crop shipping label PDFs for printing. Free, nothing uploaded.">
+<meta property="og:title" content="Shipping label crop for Flipkart, Meesho and Amazon | HisabLock">
+<meta property="og:description" content="Auto crop Flipkart, Meesho and Amazon shipping labels and print 4, 2 or 1 per A4 or on 4x6 thermal. Free, nothing uploaded.">
 <meta property="og:image" content="https://hisablock.in/icon-512.png">
 <link rel="icon" href="icon-512.png">
-<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="site.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8408734099736169" crossorigin="anonymous"></script>
 </head>
 <body>
-<div class="wrap">
-<nav><a class="logo" href="index.html">🔐 HisabLock</a><button id="lang" type="button">हिन्दी</button></nav>
-<div class="head"><h1  data-hi="शिपिंग लेबल क्रॉप">Shipping label crop</h1><p  data-hi="हर पन्ने से लेबल काटें, प्रिंट के लिए तैयार।">Cut the label out of every page, ready to print.</p></div>
+<div class="w">
+<nav><a class="brand" href="index.html"><span class="mark"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></span>HisabLock</a><div class="row"><button id="lang" type="button">हिन्दी</button><a class="btn small" href="index.html#tools" data-hi="सारे टूल">All tools</a></div></nav>
+<div class="narrow">
+<div class="head"><span class="eye" data-hi="मुफ़्त और निजी">Free and private</span><h1 data-hi="शिपिंग लेबल क्रॉप">Shipping label crop</h1><p data-hi="Flipkart, Meesho और Amazon के लेबल अपने आप कटें, प्रिंट के लिए तैयार।">Flipkart, Meesho and Amazon labels, cut automatically and ready to print.</p></div>
 <div class="box">
-<label for="f" data-hi="अपनी लेबल PDF चुनें">Choose your label PDF</label><input id="f" type="file" accept="application/pdf,.pdf">
+<label data-hi="1. लेबल कहाँ का है?">1. Where is the label from?</label>
+<div class="pick">
+<button type="button" data-platform="flipkart">Flipkart</button>
+<button type="button" data-platform="meesho">Meesho</button>
+<button type="button" data-platform="amazon">Amazon</button>
+<button type="button" data-platform="manual" data-hi="खुद चुनें">Manual</button>
+</div>
+<div id="drop">
+<label for="f" data-hi="2. लेबल PDF चुनें (कई एक साथ)">2. Choose label PDFs (you can pick many)</label><input id="f" type="file" accept="application/pdf,.pdf" multiple>
+</div>
+<div id="list"></div>
+<label for="lay" data-hi="3. प्रिंट का तरीका">3. Print layout</label>
+<select id="lay">
+<option value="a4-4" data-hi="एक A4 पर 4 लेबल">4 labels on one A4</option>
+<option value="a4-2" data-hi="एक A4 पर 2 लेबल">2 labels on one A4</option>
+<option value="a4-1" data-hi="एक A4 पर 1 बड़ा लेबल">1 big label on A4</option>
+<option value="4x6" data-hi="4×6 थर्मल प्रिंटर">4×6 thermal printer</option>
+<option value="size" data-hi="लेबल के साइज़ में, हर पन्ने पर एक">Label size, one per page</option>
+</select>
+<label class="check"><input id="cut" type="checkbox" checked><span data-hi="काटने की लाइनें दिखाएँ">Show cutting lines</span></label>
 <div id="work" class="hidden">
-<p style="margin-top:14px;color:#5d5886" data-hi="लेबल के चारों ओर खींचकर चुनें। हर पन्ने से वही हिस्सा कटेगा।">Drag around the label. The same area is cut from every page.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="btn alt" type="button" data-area="0,0,1,0.5" style="margin-top:10px" data-hi="ऊपर का आधा">Top half</button>
-<button class="btn alt" type="button" data-area="0,0,0.5,0.5" style="margin-top:10px" data-hi="ऊपर बायाँ चौथाई">Top left quarter</button>
-<button class="btn alt" type="button" data-area="0,0,1,1" style="margin-top:10px" data-hi="पूरा पन्ना">Whole page</button>
+<p class="hint" data-hi="यह हिस्सा कटेगा। ठीक न हो तो तस्वीर पर खुद बॉक्स खींचें।">This part will be cut. If it is not right, drag your own box on the picture.</p>
+<canvas id="c"></canvas>
+<button id="auto" class="link hidden" type="button" data-hi="वापस अपने आप">Back to automatic</button>
 </div>
-<canvas id="c" style="max-width:100%;display:block;margin-top:12px;border:2px solid #e4defd;border-radius:10px;touch-action:none;cursor:crosshair"></canvas>
-</div>
-<button id="go" class="btn" type="button" data-hi="सारे पन्ने काटें">Crop all pages</button>
+<button id="go" class="btn" type="button" data-hi="लेबल काटें">Crop labels</button>
 <div id="out" class="msg hidden"></div>
-<a id="dl" class="btn hidden" download="labels.pdf" data-hi="⬇ PDF डाउनलोड करें">⬇ Download PDF</a>
+<div id="result" class="hidden">
+<canvas id="pc"></canvas>
+<div class="row" style="justify-content:center">
+<a id="dl" class="btn" download="hisablock-labels.pdf" data-hi="⬇ PDF डाउनलोड करें">⬇ Download PDF</a>
+<a id="open" class="btn alt" target="_blank" rel="noopener" data-hi="खोलें और प्रिंट करें">Open and print</a>
+</div>
+</div>
 </div>
 <div class="box">
 <h2 style="font-size:19px;margin-bottom:8px" data-hi="शिपिंग लेबल कैसे काटें">How to crop shipping labels</h2>
 <ol style="padding-left:20px">
-<li style="margin-bottom:6px" data-hi="अपने Meesho, Amazon या Flipkart सेलर पैनल से लेबल की PDF डाउनलोड करें।">Download the label PDF from your Meesho, Amazon or Flipkart seller panel.</li>
-<li style="margin-bottom:6px" data-hi="वह फ़ाइल यहाँ चुनें। पहला पन्ना स्क्रीन पर दिखेगा।">Choose that file here. The first page is shown on screen.</li>
-<li style="margin-bottom:6px" data-hi="लेबल के चारों ओर बॉक्स खींचें, या ऊपर का आधा बटन दबाएँ।">Drag a box around the label, or use the Top half button.</li>
-<li style="margin-bottom:6px" data-hi="सारे पन्ने काटें दबाएँ, नई PDF डाउनलोड करके प्रिंट करें।">Press Crop all pages, download the new PDF and print it.</li>
+<li style="margin-bottom:6px" data-hi="अपने Flipkart, Meesho या Amazon सेलर पैनल से लेबल की PDF डाउनलोड करें।">Download the label PDF from your Flipkart, Meesho or Amazon seller panel.</li>
+<li style="margin-bottom:6px" data-hi="उस प्लेटफ़ॉर्म का बटन दबाएँ, फिर अपनी PDF फ़ाइलें चुनें।">Press the button for that platform, then choose your PDF files.</li>
+<li style="margin-bottom:6px" data-hi="चुना हुआ हिस्सा देखें और प्रिंट का तरीका चुनें।">Check the highlighted part and pick a print layout.</li>
+<li style="margin-bottom:6px" data-hi="लेबल काटें दबाएँ, फिर डाउनलोड या प्रिंट करें।">Press Crop labels, then download or print.</li>
 </ol>
-<p style="margin-top:10px;color:#5d5886" data-hi="ज़्यादा प्रिंट करने से पहले एक लेबल प्रिंट प्रीव्यू में देखें। बारकोड पूरा और साफ़ होना चाहिए। सारे पन्ने एक ही जगह से कटते हैं, इसलिए एक फ़ाइल में एक ही तरह के लेबल रखें।">Check one label in print preview before printing many. The barcode must be complete and sharp. All pages are cut at the same place, so keep one type of label in one file.</p>
+<p style="margin-top:10px;color:#655f80" data-hi="पहले एक पन्ना प्रिंट करके देखें कि बारकोड स्कैन हो रहा है। Meesho, Flipkart और Amazon अपना लेबल बदल सकते हैं; कटाई ग़लत हो तो खुद बॉक्स खींच लें।">Print one page first and check that the barcode scans. Meesho, Flipkart and Amazon can change their label format; if the cut is wrong, draw your own box.</p>
 </div>
 <p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
-<footer><a href="index.html" data-hi="← सारे टूल">← All tools</a> · <a href="about.html" data-hi="हमारे बारे में">About and contact</a> · <a href="privacy-policy.html" data-hi="गोपनीयता नीति">Privacy policy</a></footer>
 </div>
+<footer>
+  <div class="fb"><span class="mark"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></span><div><b>HisabLock</b><small data-hi="भारत में <svg class=&quot;heart&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M12 21s-8-5-9.5-10.2C1.5 7 3.8 4 7 4c2 0 3.8 1.1 5 3 1.2-1.9 3-3 5-3 3.2 0 5.5 3 4.5 6.8C20 16 12 21 12 21z&quot;/></svg> से बना • hisablock.in">Made with <svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-9.5-10.2C1.5 7 3.8 4 7 4c2 0 3.8 1.1 5 3 1.2-1.9 3-3 5-3 3.2 0 5.5 3 4.5 6.8C20 16 12 21 12 21z"/></svg> in Bharat • hisablock.in</small></div></div>
+  <div class="fl"><a href="index.html#tools" data-hi="मुफ़्त टूल">Free tools</a><a href="emi-calculator.html" data-hi="EMI कैलकुलेटर">EMI calculator</a><a href="label-crop.html" data-hi="लेबल क्रॉप">Label crop</a><a href="merge-pdf.html" data-hi="PDF टूल">PDF tools</a><a href="about.html" data-hi="हमारे बारे में">About and contact</a><a href="privacy-policy.html" data-hi="गोपनीयता नीति">Privacy policy</a></div>
+  <div class="cp" data-hi="© 2026 HisabLock. सर्वाधिकार सुरक्षित।">© 2026 HisabLock. All rights reserved.</div>
+</footer>
+</div>
+<div class="tabs"><a href="index.html"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-hi="होम">Home</span></a><a href="label-crop.html" class="on" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 3v14h14M3 7h14v14"/></svg><span data-hi="लेबल">Label</span></a><a href="photo-to-pdf.html"><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-hi="फ़ोटो PDF">Photo PDF</span></a><a href="merge-pdf.html"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M16 21H6a2 2 0 0 1-2-2V7M14 7v6M11 10h6"/></svg><span data-hi="जोड़ें">Merge</span></a><a href="emi-calculator.html"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span data-hi="EMI">EMI</span></a></div>
 <script src="lang.js"></script>
 <script src="core.js"></script>
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
+<script src="label-tool.js"></script>
 <script>
-var $=function(i){return document.getElementById(i)};
-function say(m,bad){var o=$("out");o.textContent=m;o.className="msg"+(bad?" bad":"")}
-function offer(bytes){var b=new Blob([bytes],{type:"application/pdf"});$("dl").href=URL.createObjectURL(b);$("dl").classList.remove("hidden");return Math.round(b.size/1024)+" KB"}
-function openError(name){say(name+": "+hlText("could not open. It may be damaged or password protected.","नहीं खुली। फ़ाइल ख़राब या पासवर्ड वाली हो सकती है।"),true)}
-pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdf.worker.min.js";
-/* sel is kept as fractions of the page: x, y, w, h from the top left */
-var data=null,view=null,sel=null,base=document.createElement("canvas"),c=$("c");
-function paint(){
-  var g=c.getContext("2d");g.drawImage(base,0,0);if(!sel)return;
-  var x=sel[0]*c.width,y=sel[1]*c.height,w=sel[2]*c.width,h=sel[3]*c.height;
-  g.fillStyle="rgba(29,23,69,.5)";g.beginPath();g.rect(0,0,c.width,c.height);g.rect(x,y,w,h);g.fill("evenodd");g.strokeStyle="#ec4899";g.lineWidth=3;g.strokeRect(x,y,w,h);
-}
-function viewer(bytes){return pdfjsLib.getDocument({data:bytes.slice(),isEvalSupported:false}).promise}
-$("f").onchange=async function(){
-  var file=this.files[0];if(!file)return;
-  data=null;$("work").classList.add("hidden");$("dl").classList.add("hidden");$("out").className="msg hidden";
-  try{
-    var bytes=new Uint8Array(await file.arrayBuffer());
-    await PDFLib.PDFDocument.load(bytes);
-    view=await viewer(bytes);
-    var p=await view.getPage(1),v=p.getViewport({scale:1}),vp=p.getViewport({scale:900/Math.max(v.width,v.height)});
-    base.width=c.width=Math.round(vp.width);base.height=c.height=Math.round(vp.height);
-    await p.render({canvasContext:base.getContext("2d"),viewport:vp}).promise;
-    data=bytes;sel=sel||[0,0,1,0.5];$("work").classList.remove("hidden");paint();
-  }catch(e){openError(file.name)}
-};
-var start=null;
-function at(e){var r=c.getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
-c.onpointerdown=function(e){start=at(e);c.setPointerCapture(e.pointerId)};
-c.onpointermove=function(e){if(!start)return;var p=at(e);sel=[Math.min(start[0],p[0]),Math.min(start[1],p[1]),Math.abs(p[0]-start[0]),Math.abs(p[1]-start[1])];$("dl").classList.add("hidden");paint()};
-c.onpointerup=c.onpointercancel=function(){start=null};
-document.querySelectorAll("[data-area]").forEach(function(b){b.onclick=function(){sel=b.dataset.area.split(",").map(Number);$("dl").classList.add("hidden");paint()}});
-$("go").onclick=async function(){
-  $("dl").classList.add("hidden");
-  if(!data)return say(hlText("Choose a PDF first.","पहले PDF चुनें।"),true);
-  if(!sel||sel[2]<0.05||sel[3]<0.05)return say(hlText("Select a bigger area on the page.","पन्ने पर थोड़ा बड़ा हिस्सा चुनें।"),true);
-  var doc=await PDFLib.PDFDocument.load(data),pages=doc.getPages();
-  for(var i=0;i<pages.length;i++){
-    /* pdf.js turns screen fractions into PDF points, also for rotated pages */
-    var vp=(await view.getPage(i+1)).getViewport({scale:1});
-    var a=vp.convertToPdfPoint(sel[0]*vp.width,sel[1]*vp.height),b=vp.convertToPdfPoint((sel[0]+sel[2])*vp.width,(sel[1]+sel[3])*vp.height);
-    var x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]);
-    pages[i].setMediaBox(x,y,w,h);pages[i].setCropBox(x,y,w,h);pages[i].setTrimBox(x,y,w,h);pages[i].setBleedBox(x,y,w,h);pages[i].setArtBox(x,y,w,h);
-  }
-  var size=offer(await doc.save());
-  say(pages.length+hlText(" labels ready, "," लेबल तैयार, ")+size);
-};
+
 </script>
 </body>
 </html>
