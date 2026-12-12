@@ -8,7 +8,7 @@
 
   function load(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var platform = load("hl.label.platform", "flipkart");
+  var platform = document.querySelector(".pick").dataset.default || load("hl.label.platform", "flipkart");
 
   function say(m, bad) { var o = $("out"); o.textContent = m; o.className = "msg" + (bad ? " bad" : ""); }
   function hideOutput() { $("result").classList.add("hidden"); }

@@ -91,6 +91,10 @@ input[type=file]{border:1.5px dashed #cbbd9f;padding:24px 14px;cursor:pointer}
 html[lang=hi] .eye{letter-spacing:0}
 html[lang=hi] h1,html[lang=hi] .sec h2,html[lang=hi] .app h2{line-height:1.42}
 
+.faq h3{font-size:15px;margin-top:16px}
+.faq p{color:var(--mut);font-size:14.5px;margin-top:4px}
+.rel{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px}
+
 /* phones: app-like layout with a bottom bar */
 @media(max-width:780px){
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
@@ -127,7 +131,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--paper);gap:8px;margin:0 -16
 .gplay{justify-content:center;align-self:stretch}
 footer{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;margin-top:30px;padding:24px 0 18px}
 .fl{justify-content:center}
-.fl a:nth-child(-n+4){display:none}
+.fl a:nth-child(-n+2){display:none}
 .cp{max-width:none;font-size:12px}
 .head{margin-top:22px}.head h1{font-size:27px}.head p{font-size:15px}
 .box{padding:18px;margin-top:16px;border-radius:20px}
