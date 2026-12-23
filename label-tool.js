@@ -52,12 +52,36 @@
     return [(x0 + l) / canvas.width, (y0 + t) / canvas.height, (rr - l + 1) / canvas.width, (b - t + 1) / canvas.height];
   }
 
+  /* the topmost invoice heading on a page, if there is one */
+  function invoiceHead(text) {
+    return text.filter(function (row) { return /tax\s*invoice|bill of supply|cash memo/i.test(row.text); })
+      .sort(function (a, b) { return a.top - b.top; })[0];
+  }
+
+  /* pages that are only an invoice (heading at the very top); empty when the file has nothing else */
+  async function invoicePages(doc) {
+    var list = [];
+    for (var n = 1; n <= doc.numPages; n++) {
+      var page = await doc.getPage(n), head = invoiceHead(await lines(page, page.getViewport({ scale: 1 })));
+      if (head && head.top < 0.2) list.push(n);
+    }
+    return list.length === doc.numPages ? [] : list;
+  }
+
+  /* which marketplace made this file?  null when the text does not say */
+  async function detect(doc) {
+    var all = "";
+    for (var n = 1; n <= Math.min(4, doc.numPages); n++) (await (await doc.getPage(n)).getTextContent()).items.forEach(function (it) { all += " " + it.str; });
+    if (/amazon\s*(seller|retail)|amazon\.in/i.test(all)) return "amazon";
+    if (/flipkart|e-?kart\s*logistics/i.test(all)) return "flipkart";
+    if (/meesho|check the payable amount|if undelivered, return to/i.test(all) && /purchase order no/i.test(all)) return "meesho";
+    return null;
+  }
+
   /* where is the label on this page?  null means: no label here (invoice page or blank) */
   async function findLabel(page, mode) {
     if (mode === "manual") return { box: manual || [0, 0, 1, 0.5] };
-    var r = await render(page, 900), text = await lines(page, r.vp);
-    var invoice = text.filter(function (row) { return /tax\s*invoice|bill of supply|cash memo/i.test(row.text); })
-      .sort(function (a, b) { return a.top - b.top; })[0];
+    var r = await render(page, 900), text = await lines(page, r.vp), invoice = invoiceHead(text);
     var box, guess = false;
     if (mode === "flipkart") {
       /* label sits in the upper middle of an A4 page, invoice below */
@@ -88,8 +112,11 @@
   async function preview() {
     hideOutput(); shown = null;
     if (!files.length) { $("work").classList.add("hidden"); return; }
-    var doc = files[0].view, page = await doc.getPage(1), found = await findLabel(page, platform), n = 1;
-    while (!found && n < doc.numPages) { page = await doc.getPage(++n); found = await findLabel(page, platform); }
+    var doc = files[0].view, page = null, found = null, n = 0;
+    while (!found && n < doc.numPages) {
+      if (files[0].invoices.indexOf(++n) >= 0) continue;
+      page = await doc.getPage(n); found = await findLabel(page, platform);
+    }
     var r = await render(page, 900);
     base.width = c.width = r.canvas.width; base.height = c.height = r.canvas.height;
     base.getContext("2d").drawImage(r.canvas, 0, 0);
@@ -114,7 +141,9 @@
     for (var file of Array.from(list)) {
       try {
         var bytes = new Uint8Array(await file.arrayBuffer());
-        files.push({ name: file.name, bytes: bytes, view: await open(bytes) });
+        var view = await open(bytes), from = files.length || platform === "manual" ? null : await detect(view);
+        files.push({ name: file.name, bytes: bytes, view: view, invoices: await invoicePages(view) });
+        if (from) choose(from);
       } catch (e) {
         say(file.name + ": " + hlText("could not open. It may be damaged or password protected.", "नहीं खुली। फ़ाइल ख़राब या पासवर्ड वाली हो सकती है।"), true);
       }
@@ -135,8 +164,8 @@
   document.querySelectorAll("[data-platform]").forEach(function (b) { b.onclick = function () { manual = null; choose(b.dataset.platform); preview(); }; });
   choose(platform);
 
-  $("lay").value = load("hl.label.layout", "a4-4");
-  if (!$("lay").value) $("lay").value = "a4-4";
+  $("lay").value = load("hl.label.layout", "size");
+  if (!$("lay").value) $("lay").value = "size";
   $("lay").onchange = function () { keep("hl.label.layout", this.value); hideOutput(); };
   $("cut").onchange = hideOutput;
   $("auto").onclick = function () { manual = null; preview(); };
@@ -159,7 +188,7 @@
     for (var f of files) {
       var src = await PDFLib.PDFDocument.load(f.bytes, { ignoreEncryption: true }), pages = src.getPages();
       for (var i = 0; i < pages.length; i++) {
-        var view = await f.view.getPage(i + 1), found = await findLabel(view, platform);
+        var view = await f.view.getPage(i + 1), found = f.invoices.indexOf(i + 1) >= 0 ? null : await findLabel(view, platform);
         if (!found) { skipped++; continue; }
         if (found.guess) guessed++;
         var vp = view.getViewport({ scale: 1 }), b = found.box;
