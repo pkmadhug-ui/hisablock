@@ -33,7 +33,7 @@
 <body>
 <header><div class="in">
   <h1>🔐 HisabLock — Privacy Policy</h1>
-  <p>Effective: 23 December 2026 · App: HisabLock (com.hisablock.app)</p>
+  <p>Effective: 24 December 2026 · App: HisabLock (com.hisablock.app)</p>
   <nav><a href="index.html">← Home</a><a href="#website">Website</a><a href="#en">App (English)</a><a href="#hi">ऐप (हिन्दी)</a><a href="#website-hi">वेबसाइट (हिन्दी)</a></nav>
 </div></header>
 <main>
@@ -57,17 +57,18 @@
   <h3>1. What the app stores, and where</h3>
   <table>
     <tr><th>Data</th><th>Where</th><th>Protection</th></tr>
-    <tr><td>Expenses, categories, budget, EMIs</td><td>Only in the app's private storage on your phone</td><td>Android app sandbox (other apps cannot read it). Opens without a password by design.</td></tr>
+    <tr><td>Expenses, categories, budget, EMIs, Udhaar khata (names and amounts you lent or borrowed)</td><td>Only in the app's private storage on your phone</td><td>Android app sandbox (other apps cannot read it). Opens without a password by design.</td></tr>
     <tr><td>Locker: notes, bank / card details, API keys, crypto wallets, logins, documents (photos / PDFs you add)</td><td>Only on your phone</td><td>Encrypted with AES-256-GCM using a key derived from your master password (PBKDF2-SHA256, 600,000 rounds). The password itself is never stored.</td></tr>
     <tr><td>Trips (group expenses) and bill photos</td><td>Only on your phone</td><td>App private storage (other apps cannot read it). Like your expenses they open without a password. Bill photos are shrunk copies kept only on this phone; they are not part of backups.</td></tr>
+    <tr><td>Home screen widget (optional)</td><td>Only on your phone</td><td>The widget keeps today's total, the month's total and your budget in app private storage. When you add it, you choose whether amounts are shown on the home screen; anyone looking at your phone can see what is shown there.</td></tr>
     <tr><td>Payment notes from notifications (optional, off by default)</td><td>Only on your phone</td><td>If you switch it on and allow Android's "Notification access", HisabLock reads notifications of a short fixed list of payment and bank apps (Google Pay, PhonePe, Paytm, BHIM, Amazon Pay and a few bank apps) and nothing else; SMS and messaging apps are not read. From a money-out notification it keeps only the amount, shop name, payment mode and time as a draft in app private storage until you press Add or Skip. The notification text itself is never stored. Nothing is uploaded.</td></tr>
     <tr><td>Reminders</td><td>Only on your phone</td><td>App private storage, so alarms can ring while the Locker is locked. Do not put secrets in reminders.</td></tr>
     <tr><td>Backup files</td><td>Only where <b>you</b> save them (phone storage, Google Drive, etc.)</td><td>Fully encrypted. Only your master password can open them.</td></tr>
   </table>
 
   <h3>2. What we collect</h3>
-  <p><b>Nothing.</b> HisabLock has no sign-up, no analytics, no advertising and no crash-reporting service of ours. The app's screens are
-  technically blocked from reaching the internet: they can only load files that are inside the app.</p>
+  <p><b>We (the developer) collect nothing.</b> HisabLock has no sign-up, no analytics, no advertising and no crash-reporting service of ours. The app's screens are
+  technically blocked from reaching the internet: they can only load files that are inside the app. Two Google libraries inside the app (Google Play Billing and ML Kit) can send technical information to Google; see "Google Play" and "Bill scan" below.</p>
 
   <h3>3. Google Play (payments)</h3>
   <p>HisabLock Pro is an optional yearly subscription sold through <b>Google Play Billing</b>. Google processes the payment and your
@@ -88,7 +89,7 @@
     <tr><td>Run at startup</td><td>To re-schedule your reminders after the phone restarts.</td></tr>
     <tr><td>Vibrate</td><td>For the reminder alarm.</td></tr>
     <tr><td>Microphone</td><td>Only when you tap the mic button, to type an expense by speaking. Asked once, at that first tap (optional).</td></tr>
-    <tr><td>Google Play billing, network access</td><td>Used by Google Play's billing library for purchases. Your app data is never sent.</td></tr>
+    <tr><td>Google Play billing, network access</td><td>Used by Google Play's billing library for purchases and by Google's ML Kit library for technical information (see "Bill scan"). Your app data is never sent.</td></tr>
   </table>
   <p class="muted">The app also blocks screenshots and hides its preview in the recent-apps screen, and clears copied passwords from the clipboard after 30 seconds.</p>
 
@@ -105,6 +106,12 @@
   service, which turns it into text. Depending on your phone, that service (usually Google's) may process the audio online; this is covered by its own privacy policy.
   HisabLock itself <b>does not record, store or upload your voice</b> and only receives the resulting text, which it uses on your phone to fill in an expense. The mic is
   never listening unless you tapped the button, and it is switched off when you leave the app. If you never use the mic button, nothing is ever heard.</p>
+
+  <h3>Bill scan (optional)</h3>
+  <p>If you tap "Scan a bill" and take or choose a photo, the text on the bill is read <b>on your phone</b> by Google's ML Kit library, to fill in the amount, date and shop name. Nothing is saved as an expense until you press Add. The photo stays in the form as the bill photo unless you remove it.</p>
+  <p><b>The photo and the text on it are not sent to us or to Google.</b> ML Kit does send Google technical information for diagnostics and usage analytics: device information (such as model and Android version), app name and version, an identifier for this installation that is not meant to identify you or your phone, performance figures, settings and sizes of the scan, and error codes. It is encrypted on the way. Google says it does not pass this information to third parties. Details: <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>.</p>
+
+  <p><b>Udhaar reminders.</b> "Remind on WhatsApp" only opens WhatsApp (or the share menu) with a ready message. You choose the person and send it yourself. HisabLock does not read your contacts.</p>
 
   <p><b>Trips and sharing.</b> The Trip / group split feature works with the names you type; there is no account and nobody else sees your trip. If you tap
   "Share the hisaab", the text summary is handed to the Android share sheet and goes only to the app you choose (for example WhatsApp), under that app's own privacy policy.
@@ -142,16 +149,17 @@
 
   <h3>1. ऐप क्या रखता है और कहाँ</h3>
   <ul>
-    <li><b>खर्चे, श्रेणियाँ, बजट, EMI:</b> सिर्फ़ फ़ोन में ऐप की निजी जगह पर। दूसरे ऐप इसे नहीं पढ़ सकते। यह हिस्सा जानबूझकर बिना पासवर्ड खुलता है।</li>
+    <li><b>खर्चे, श्रेणियाँ, बजट, EMI, उधार खाता (जिनसे लेना या देना है उनके नाम और रकम):</b> सिर्फ़ फ़ोन में ऐप की निजी जगह पर। दूसरे ऐप इसे नहीं पढ़ सकते। यह हिस्सा जानबूझकर बिना पासवर्ड खुलता है।</li>
     <li><b>लॉकर (नोट्स, बैंक/कार्ड, API keys, क्रिप्टो, लॉगिन, दस्तावेज़ यानी आपकी जोड़ी फ़ोटो/PDF):</b> सिर्फ़ फ़ोन पर, आपके मास्टर पासवर्ड से AES-256-GCM एन्क्रिप्शन में। पासवर्ड कहीं सेव नहीं होता।</li>
     <li><b>ट्रिप (ग्रुप खर्चे) और बिल की फ़ोटो:</b> सिर्फ़ आपके फ़ोन पर, ऐप की निजी जगह में (दूसरे ऐप नहीं पढ़ सकते)। खर्चों की तरह ये बिना पासवर्ड खुलते हैं। बिल की फ़ोटो छोटी की हुई कॉपी होती है जो सिर्फ़ इसी फ़ोन पर रहती है; बैकअप में शामिल नहीं होती।</li>
+    <li><b>होम स्क्रीन विजेट (वैकल्पिक):</b> आज का कुल, महीने का कुल और बजट सिर्फ़ फ़ोन पर, ऐप की निजी जगह में रहते हैं। विजेट लगाते समय आप चुनते हैं कि रकम दिखे या नहीं; जो दिखेगा उसे आपका फ़ोन देखने वाला कोई भी देख सकता है।</li>
     <li><b>पेमेंट नोटिफ़िकेशन से खर्चा (वैकल्पिक, शुरू में बंद):</b> आप इसे चालू करके Android की "Notification access" दें तभी HisabLock चुनिंदा पेमेंट और बैंक ऐप्स (Google Pay, PhonePe, Paytm, BHIM, Amazon Pay और कुछ बैंक ऐप्स) की नोटिफ़िकेशन पढ़ता है, और कुछ नहीं; SMS और मैसेजिंग ऐप्स नहीं पढ़े जाते। पैसे कटने वाली नोटिफ़िकेशन से सिर्फ़ रकम, दुकान का नाम, भुगतान का तरीका और समय ड्राफ़्ट के रूप में ऐप की निजी जगह में रखा जाता है, जब तक आप Add या Skip न दबाएँ। नोटिफ़िकेशन का पूरा टेक्स्ट कभी सेव नहीं होता। कुछ भी अपलोड नहीं होता।</li>
     <li><b>रिमाइंडर:</b> सिर्फ़ फ़ोन पर, ऐप की निजी जगह में, ताकि लॉकर बंद होने पर भी अलार्म बजे। इनमें गुप्त बातें न लिखें।</li>
     <li><b>बैकअप फ़ाइल:</b> सिर्फ़ वहाँ जहाँ <b>आप</b> सेव करें। पूरी तरह एन्क्रिप्टेड — सिर्फ़ आपका मास्टर पासवर्ड इसे खोल सकता है।</li>
   </ul>
 
   <h3>2. हम क्या इकट्ठा करते हैं</h3>
-  <p><b>कुछ नहीं।</b> कोई साइन-अप, एनालिटिक्स, विज्ञापन या हमारी कोई क्रैश-रिपोर्टिंग सेवा नहीं है। ऐप की स्क्रीन तकनीकी रूप से इंटरनेट तक पहुँच ही नहीं सकतीं।</p>
+  <p><b>हम (डेवलपर) कुछ भी इकट्ठा नहीं करते।</b> कोई साइन-अप, एनालिटिक्स, विज्ञापन या हमारी कोई क्रैश-रिपोर्टिंग सेवा नहीं है। ऐप की स्क्रीन तकनीकी रूप से इंटरनेट तक पहुँच ही नहीं सकतीं। ऐप में शामिल Google की दो लाइब्रेरी (Google Play Billing और ML Kit) Google को तकनीकी जानकारी भेज सकती हैं; नीचे "Google Play" और "बिल स्कैन" देखें।</p>
 
   <h3>3. Google Play (भुगतान)</h3>
   <p>HisabLock Pro एक वैकल्पिक सालाना सब्सक्रिप्शन है जो <b>Google Play Billing</b> से बिकता है। भुगतान और आपकी भुगतान जानकारी Google संभालता है;
@@ -164,7 +172,7 @@
 
   <h3>5. अनुमतियाँ</h3>
   <p>नोटिफ़िकेशन (रिमाइंडर दिखाने के लिए), Alarms &amp; reminders (सही समय पर अलार्म, वैकल्पिक), फ़ोन चालू होने पर चलना (रिमाइंडर दोबारा सेट करने के लिए),
-  वाइब्रेशन (अलार्म के लिए), माइक्रोफ़ोन (सिर्फ़ जब आप माइक बटन दबाएँ, वैकल्पिक), Google Play बिलिंग और नेटवर्क (सिर्फ़ Google की खरीदारी के लिए — आपका डेटा कभी नहीं भेजा जाता)।</p>
+  वाइब्रेशन (अलार्म के लिए), माइक्रोफ़ोन (सिर्फ़ जब आप माइक बटन दबाएँ, वैकल्पिक), Google Play बिलिंग और नेटवर्क (Google की खरीदारी और Google ML Kit की तकनीकी जानकारी के लिए — आपका डेटा कभी नहीं भेजा जाता)।</p>
 
   <p><b>दस्तावेज़।</b> लॉकर में जोड़ी जाने वाली फ़ाइलें Android के अपने फ़ाइल पिकर से चुनी जाती हैं और फ़ोटो आपके फ़ोन का कैमरा ऐप लेता है।
   HisabLock कैमरा या स्टोरेज की अनुमति नहीं माँगता। हर दस्तावेज़ आपके फ़ोन पर एन्क्रिप्ट होता है और कभी अपलोड नहीं होता।</p>
@@ -180,6 +188,12 @@
   फ़ोन के अनुसार वह सर्विस (आम तौर पर Google की) आवाज़ ऑनलाइन प्रोसेस कर सकती है; उस पर उसकी अपनी गोपनीयता नीति लागू होती है।
   HisabLock ख़ुद <b>आपकी आवाज़ रिकॉर्ड, सेव या अपलोड नहीं करता</b>, सिर्फ़ नतीजे का टेक्स्ट पाता है और उसे फ़ोन पर ही खर्चा भरने में इस्तेमाल करता है।
   माइक तभी सुनता है जब आप बटन दबाएँ, और ऐप छोड़ते ही बंद हो जाता है। माइक बटन न दबाएँ तो कभी कुछ नहीं सुना जाता।</p>
+
+  <h3>बिल स्कैन (वैकल्पिक)</h3>
+  <p>"बिल स्कैन करें" दबाकर फ़ोटो लेने या चुनने पर Google की ML Kit लाइब्रेरी बिल का टेक्स्ट <b>आपके फ़ोन पर ही</b> पढ़ती है, ताकि रकम, तारीख़ और दुकान का नाम भर जाए। जब तक आप जोड़ें नहीं दबाते, खर्चा सेव नहीं होता। फ़ोटो बिल की फ़ोटो के रूप में फ़ॉर्म में रहती है, जब तक आप उसे हटाएँ नहीं।</p>
+  <p><b>फ़ोटो और उसका टेक्स्ट न हमें भेजा जाता है, न Google को।</b> ML Kit जाँच और उपयोग के आँकड़ों के लिए Google को तकनीकी जानकारी भेजती है: फ़ोन की जानकारी (जैसे मॉडल और Android संस्करण), ऐप का नाम और संस्करण, इस इंस्टॉल की एक पहचान संख्या (जो आपको या आपके फ़ोन को पहचानने के लिए नहीं है), गति के आँकड़े, स्कैन की सेटिंग और आकार, और त्रुटि कोड। यह एन्क्रिप्ट होकर जाती है। Google के अनुसार यह जानकारी किसी तीसरे पक्ष को नहीं दी जाती। विवरण: <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google ML Kit की जानकारी</a>।</p>
+
+  <p><b>उधार की याद।</b> "WhatsApp पर याद दिलाएँ" सिर्फ़ तैयार मैसेज के साथ WhatsApp (या शेयर मेन्यू) खोलता है। व्यक्ति आप चुनते हैं और मैसेज आप ही भेजते हैं। HisabLock आपके कॉन्टैक्ट नहीं पढ़ता।</p>
 
   <p><b>ट्रिप और शेयरिंग।</b> ट्रिप / ग्रुप हिसाब आपके लिखे नामों से चलता है; कोई अकाउंट नहीं है और आपका ट्रिप कोई और नहीं देखता। "हिसाब शेयर करें" दबाने पर टेक्स्ट सारांश Android की शेयर शीट को दिया जाता है और सिर्फ़ उसी ऐप (जैसे WhatsApp) तक जाता है जिसे आप चुनें, उस ऐप की अपनी गोपनीयता नीति के अनुसार।
   बिल की फ़ोटो आपके फ़ोन के कैमरा ऐप से ली जाती है या गैलरी से चुनी जाती है; HisabLock कैमरा या स्टोरेज की अनुमति नहीं माँगता और उन्हें अपलोड नहीं करता।</p>
