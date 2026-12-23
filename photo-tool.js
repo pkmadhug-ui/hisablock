@@ -45,51 +45,165 @@
     og.putImageData(img, 0, 0);
     return out;
   }
-  /* how bright the bare paper is in each part of the photo, so shadows can be removed */
-  function paperLight(data, W, H) {
-    var cell = Math.max(8, Math.round(Math.max(W, H) / 48)), cw = Math.ceil(W / cell), ch = Math.ceil(H / cell), grid = new Float32Array(cw * ch);
-    for (var cy = 0; cy < ch; cy++) for (var cx = 0; cx < cw; cx++) {
-      var hist = new Uint32Array(64), n = 0;
-      for (var y = cy * cell; y < Math.min(H, (cy + 1) * cell); y += 2) for (var x = cx * cell; x < Math.min(W, (cx + 1) * cell); x += 2) {
-        var i = (y * W + x) * 4; hist[(data[i] * 77 + data[i + 1] * 151 + data[i + 2] * 28) >> 10]++; n++;
-      }
-      var seen = 0, b = 63; while (b > 0 && (seen += hist[b]) < n * 0.15) b--;
-      grid[cy * cw + cx] = b * 4 + 2;
+  /* Scanner looks for photos of paper: "auto" (Magic color), "gray" and "bw" (Photocopy).
+     scanLook(pixels RGBA, width, height, name) changes the pixels in place. */
+  function scanLook(p, W, H, name) {
+    function ease(a, b, v) { var t = (v - a) / (b - a); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+    function lum(r, g, b) { return r * 0.3 + g * 0.59 + b * 0.11; }
+    var N = W * H, i, x, y, k;
+
+    /* 1. general paper colour of the whole photo: the bright part of the page, without the few brightest glare pixels */
+    var hist = new Uint32Array(256), jump = Math.max(1, Math.round(Math.sqrt(N / 200000))), n = 0;
+    for (y = 0; y < H; y += jump) for (x = 0; x < W; x += jump) { i = (y * W + x) * 4; hist[lum(p[i], p[i + 1], p[i + 2]) | 0]++; n++; }
+    function level(part) { var s = 0, v = 255; while (v > 0 && (s += hist[v]) < n * part) v--; return v; }
+    var hi = level(0.03), lo = level(0.35), ref = Math.max(60, level(0.18)), tint = [0, 0, 0], m = 0;
+    for (y = 0; y < H; y += jump) for (x = 0; x < W; x += jump) {
+      i = (y * W + x) * 4; var v = lum(p[i], p[i + 1], p[i + 2]);
+      if (v < lo || v > hi) continue;
+      tint[0] += p[i]; tint[1] += p[i + 1]; tint[2] += p[i + 2]; m++;
     }
-    /* dark patches (a big black photo or heading) borrow the light of their neighbours, then smooth */
-    [1, 0, 0].forEach(function (useMax) {
-      var next = new Float32Array(cw * ch);
-      for (var y = 0; y < ch; y++) for (var x = 0; x < cw; x++) {
-        var sum = 0, m = 0, max = 0;
-        for (var j = -1; j <= 1; j++) for (var i = -1; i <= 1; i++) {
-          var v = grid[Math.max(0, Math.min(ch - 1, y + j)) * cw + Math.max(0, Math.min(cw - 1, x + i))]; sum += v; m++; if (v > max) max = v;
-        }
-        next[y * cw + x] = useMax ? max : sum / m;
+    var tl = m ? lum(tint[0], tint[1], tint[2]) / m : 1;
+    /* lamp light is yellow or blue by a limited amount; stronger than that means the paper itself is coloured */
+    tint = tint.map(function (t) { return m ? Math.max(0.62, Math.min(1.25, t / m / tl)) : 1; });
+
+    /* 2. colour of the bare paper in every small area (shadows, folds, uneven light) */
+    var step = Math.max(8, Math.round(Math.max(W, H) / 56)), cw = Math.ceil(W / step) + 1, ch = Math.ceil(H / step) + 1;
+    var cells = new Float32Array(cw * ch * 3), good = new Uint8Array(cw * ch), hop = Math.max(1, Math.round(step / 10));
+    for (var cy = 0; cy < ch; cy++) for (var cx = 0; cx < cw; cx++) {
+      var bins = new Float32Array(64 * 4), seen = 0, okay = 0;
+      for (y = Math.max(0, cy * step - step); y < Math.min(H, cy * step + step); y += hop) for (x = Math.max(0, cx * step - step); x < Math.min(W, cx * step + step); x += hop) {
+        i = (y * W + x) * 4; seen++;
+        var r = p[i] / tint[0], g = p[i + 1] / tint[1], b = p[i + 2] / tint[2], l = lum(r, g, b);
+        if (l < ref * 0.36 || Math.max(r, g, b) - Math.min(r, g, b) > 10 + l * 0.13) continue;
+        k = Math.min(63, l >> 2) * 4; bins[k]++; bins[k + 1] += p[i]; bins[k + 2] += p[i + 1]; bins[k + 3] += p[i + 2]; okay++;
       }
-      grid = next;
-    });
-    return function (x, y) {
-      var gx = Math.max(0, Math.min(cw - 1.001, x / cell - 0.5)), gy = Math.max(0, Math.min(ch - 1.001, y / cell - 0.5)), i = gx | 0, j = gy | 0, fx = gx - i, fy = gy - j;
-      var r = Math.min(cw - 1, i + 1), d = Math.min(ch - 1, j + 1);
-      return (grid[j * cw + i] * (1 - fx) + grid[j * cw + r] * fx) * (1 - fy) + (grid[d * cw + i] * (1 - fx) + grid[d * cw + r] * fx) * fy;
-    };
+      if (!seen || okay < Math.max(6, seen * 0.1)) continue;
+      var skip = okay * 0.08, take = okay * 0.3, got = 0, sum = [0, 0, 0];
+      for (k = 63; k >= 0 && got < take; k--) {
+        var c = bins[k * 4]; if (!c) continue;
+        if (skip >= c) { skip -= c; continue; }
+        skip = 0; got += c; sum[0] += bins[k * 4 + 1]; sum[1] += bins[k * 4 + 2]; sum[2] += bins[k * 4 + 3];
+      }
+      if (!got) continue;
+      /* paper only changes in brightness; a patch with its own colour is part of a picture */
+      var sl = lum(sum[0] / tint[0], sum[1] / tint[1], sum[2] / tint[2]) || 1, off = 0;
+      for (k = 0; k < 3; k++) off = Math.max(off, Math.abs(sum[k] / tint[k] / sl - 1));
+      if (off > 0.085) continue;
+      i = cy * cw + cx; good[i] = 1; for (k = 0; k < 3; k++) cells[i * 3 + k] = sum[k] / got;
+    }
+    function cellLum(j) { return lum(cells[j * 3], cells[j * 3 + 1], cells[j * 3 + 2]); }
+    /* an area far darker than the paper around it is a printed grey block or picture, not a shadow */
+    var bright = new Float32Array(cw * ch), reach = 3;
+    for (y = 0; y < ch; y++) for (x = 0; x < cw; x++) {
+      var best = 0;
+      for (var dy = -reach; dy <= reach; dy++) for (var dx = -reach; dx <= reach; dx++) {
+        var yy = y + dy, xx = x + dx; if (yy < 0 || xx < 0 || yy >= ch || xx >= cw || !good[yy * cw + xx]) continue;
+        best = Math.max(best, cellLum(yy * cw + xx));
+      }
+      bright[y * cw + x] = best;
+    }
+    var any = 0;
+    for (i = 0; i < cw * ch; i++) { if (good[i] && cellLum(i) < bright[i] * 0.58) good[i] = 0; any += good[i]; }
+    if (!any) for (i = 0; i < cw * ch; i++) { good[i] = 1; for (k = 0; k < 3; k++) cells[i * 3 + k] = ref * tint[k]; }
+    /* areas without bare paper take it from their neighbours, ring by ring */
+    for (var left = 1; left;) {
+      left = 0; var next = good.slice(), moved = 0;
+      for (y = 0; y < ch; y++) for (x = 0; x < cw; x++) {
+        i = y * cw + x; if (good[i]) continue;
+        var w = 0, s0 = 0, s1 = 0, s2 = 0;
+        for (dy = -1; dy <= 1; dy++) for (dx = -1; dx <= 1; dx++) {
+          yy = y + dy; xx = x + dx; if (yy < 0 || xx < 0 || yy >= ch || xx >= cw) continue;
+          var j = yy * cw + xx; if (!good[j]) continue;
+          w++; s0 += cells[j * 3]; s1 += cells[j * 3 + 1]; s2 += cells[j * 3 + 2];
+        }
+        if (w) { cells[i * 3] = s0 / w; cells[i * 3 + 1] = s1 / w; cells[i * 3 + 2] = s2 / w; next[i] = 1; moved = 1; } else left = 1;
+      }
+      good = next; if (!moved) break;
+    }
+    var soft = new Float32Array(cells.length);
+    for (y = 0; y < ch; y++) for (x = 0; x < cw; x++) for (k = 0; k < 3; k++) {
+      var total = 0, weight = 0;
+      for (dy = -1; dy <= 1; dy++) for (dx = -1; dx <= 1; dx++) {
+        yy = Math.max(0, Math.min(ch - 1, y + dy)); xx = Math.max(0, Math.min(cw - 1, x + dx));
+        var q = (2 - Math.abs(dx)) * (2 - Math.abs(dy)); total += cells[(yy * cw + xx) * 3 + k] * q; weight += q;
+      }
+      soft[(y * cw + x) * 3 + k] = total / weight;
+    }
+
+    /* 3. every pixel compared with its paper: 1 = paper, 0 = black */
+    var L = new Float32Array(N), C = new Float32Array(N * 3), dark = new Uint32Array(101);
+    for (y = 0; y < H; y++) {
+      var gy = y / step, y0 = gy | 0, fy = gy - y0, a0 = y0 * cw, b0 = Math.min(ch - 1, y0 + 1) * cw;
+      for (x = 0; x < W; x++) {
+        var gx = x / step, x0 = gx | 0, fx = gx - x0, x1 = Math.min(cw - 1, x0 + 1); i = y * W + x;
+        for (k = 0; k < 3; k++) {
+          var top = soft[(a0 + x0) * 3 + k] * (1 - fx) + soft[(a0 + x1) * 3 + k] * fx, low = soft[(b0 + x0) * 3 + k] * (1 - fx) + soft[(b0 + x1) * 3 + k] * fx;
+          C[i * 3 + k] = Math.min(1.12, p[i * 4 + k] / Math.max(24, top * (1 - fy) + low * fy));
+        }
+        L[i] = lum(C[i * 3], C[i * 3 + 1], C[i * 3 + 2]); dark[Math.min(100, L[i] * 100 | 0)]++;
+      }
+    }
+    /* the darkest ink of this photo becomes real black */
+    var ink = 0; for (var count = 0; ink < 45 && (count += dark[ink]) < N * 0.012; ink++);
+    ink = Math.max(0.04, Math.min(0.42, ink / 100));
+
+    /* box blur through running sums */
+    function blur(from, radius) {
+      var mid = new Float32Array(N), out = new Float32Array(N), s, size = radius * 2 + 1;
+      for (var y = 0; y < H; y++) {
+        var row = y * W; s = 0;
+        for (var x = -radius; x <= radius; x++) s += from[row + Math.max(0, Math.min(W - 1, x))];
+        for (x = 0; x < W; x++) { mid[row + x] = s / size; s += from[row + Math.min(W - 1, x + radius + 1)] - from[row + Math.max(0, x - radius)]; }
+      }
+      for (x = 0; x < W; x++) {
+        s = 0;
+        for (y = -radius; y <= radius; y++) s += mid[Math.max(0, Math.min(H - 1, y)) * W + x];
+        for (y = 0; y < H; y++) { out[y * W + x] = s / size; s += mid[Math.min(H - 1, y + radius + 1) * W + x] - mid[Math.max(0, y - radius) * W + x]; }
+      }
+      return out;
+    }
+    var near = blur(L, Math.max(1, Math.round(Math.max(W, H) / 1100)));
+
+    /* 4a. Photocopy: crisp black on clean white, the limit follows the surroundings */
+    if (name === "bw") {
+      var around = blur(L, Math.max(6, Math.round(Math.max(W, H) / 70)));
+      for (i = 0; i < N; i++) {
+        /* coloured ink copies darker than its plain brightness */
+        var least = Math.min(C[i * 3], C[i * 3 + 1], C[i * 3 + 2]), t = L[i] + (L[i] - near[i]) * 1.3;
+        t = t * 0.65 + (least + (L[i] - near[i])) * 0.35;
+        var limit = Math.max(0.6, Math.min(0.8, around[i] * 0.84)), o = 255 * ease(limit - 0.17, limit + 0.1, t);
+        /* light colour fills become an even grey, like on a real copy */
+        var fill = ease(0.4, 0.55, L[i]) * ease(0.1, 0.24, Math.max(C[i * 3], C[i * 3 + 1], C[i * 3 + 2]) - least) * (1 - ease(0.76, 0.88, around[i]));
+        o += (255 * Math.min(1, Math.max(0, (L[i] - 0.15) / 0.85)) - o) * fill;
+        /* grain on empty paper is not ink */
+        o += (255 - o) * ease(0.92, 0.96, near[i]);
+        p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = o;
+      }
+      return;
+    }
+
+    /* 4b. Magic color and Gray */
+    var colour = name !== "gray";
+    for (i = 0; i < N; i++) {
+      var R = C[i * 3], G = C[i * 3 + 1], B = C[i * 3 + 2], light = L[i], chroma = Math.max(R, G, B) - Math.min(R, G, B);
+      var edge = light - near[i], sharp = light + edge * 1.1 * ease(0.012, 0.05, Math.abs(edge));
+      var paper = (1 - ease(0.07, 0.2, 1 - near[i])) * (1 - ease(0.07, 0.2, 1 - light)) * (1 - ease(0.05, 0.13, chroma));
+      /* stretch from ink to paper; coloured ink keeps its own depth so red stays red and not pink */
+      var tinted = ease(0.05, 0.16, chroma), black = colour ? ink + (Math.min(ink, 0.15) - ink) * tinted : ink, span = 0.95 - black;
+      var tone = Math.pow(Math.max(0, Math.min(1, (sharp - black) / span)), 1.18 - 0.1 * tinted);
+      if (!colour) { p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = (tone + (1 - tone) * paper) * 255; continue; }
+      /* black ink stays neutral, real colours get richer */
+      var rich = ease(0.035, 0.12, chroma) * 1.3 / span;
+      R = tone + (R - light) * rich; G = tone + (G - light) * rich; B = tone + (B - light) * rich;
+      p[i * 4] = (R + (1 - R) * paper) * 255; p[i * 4 + 1] = (G + (1 - G) * paper) * 255; p[i * 4 + 2] = (B + (1 - B) * paper) * 255;
+    }
   }
   function styled(src, name) {
     if (name === "orig") return src;
     var W = src.width, H = src.height, out = canvas(W, H), g = out.getContext("2d");
     g.drawImage(src, 0, 0);
-    var img = g.getImageData(0, 0, W, H), p = img.data, light = paperLight(p, W, H), o = 0;
-    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++, o += 4) {
-      var k = 255 / Math.max(90, light(x, y)), r = p[o] * k, gr = p[o + 1] * k, b = p[o + 2] * k, l = r * 0.3 + gr * 0.59 + b * 0.11;
-      if (name === "bw") r = gr = b = (l - 160) * 4;
-      else {
-        /* push paper to white and ink to dark */
-        var curve = function (c) { return (c - 45) * 255 / 185; };
-        if (name === "gray") r = gr = b = curve(l);
-        else { var lc = curve(l); r = lc + (r - l) * 1.35; gr = lc + (gr - l) * 1.35; b = lc + (b - l) * 1.35; }
-      }
-      p[o] = r; p[o + 1] = gr; p[o + 2] = b;
-    }
+    var img = g.getImageData(0, 0, W, H);
+    scanLook(img.data, W, H, name);
     g.putImageData(img, 0, 0);
     return out;
   }
