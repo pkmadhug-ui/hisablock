@@ -76,8 +76,28 @@
 <p data-hi="एक A4 पर 4, 2 या 1 लेबल, या 4×6 थर्मल प्रिंटर पर हर पन्ने पर एक।">You can print 4, 2 or 1 label per A4, or one label per page on a 4×6 thermal printer.</p>
 <h3 data-hi="क्या मेरी फ़ाइलें अपलोड होती हैं?">Are my files uploaded?</h3>
 <p data-hi="नहीं। टूल आपके ब्राउज़र में चलता है और फ़ाइलें आपके डिवाइस पर रहती हैं।">No. The tool runs inside your browser and your files stay on your device.</p>
+<h3 data-hi="&quot;इनवॉइस का शीर्षक नहीं मिला&quot; का क्या मतलब है?">What does "the invoice heading was not found" mean?</h3>
+<p data-hi="कम से कम एक पन्ने पर टूल को Tax Invoice शीर्षक नहीं मिला, इसलिए उसने अंदाज़े से पन्ने का ऊपरी आधा हिस्सा रखा। प्रीव्यू देखें; लेबल कटा हुआ लगे तो पूरे लेबल के चारों ओर बॉक्स खींचकर फिर से काटें।">On at least one page the tool could not find the Tax Invoice heading, so it kept the top half of the page as a guess. Look at the preview; if the label is cut short, drag a box around the full label and crop again.</p>
+<h3 data-hi="अगर Meesho लेबल सिर्फ़ फ़ोटो में हो तो?">What if I only have the Meesho label as a photo?</h3>
+<p data-hi="यह टूल सिर्फ़ PDF लेता है। फ़ोटो से PDF टूल से उसे PDF बनाएँ, फिर खुद चुनें दबाकर बॉक्स खींचें। फ़ोटो से लिया बारकोड असली से कम साफ़ होता है, इसलिए छापकर स्कैन करके देखें।">The tool takes PDF files only. Turn the photo into a PDF with the photo to PDF tool, then choose Manual and draw the box. A photographed barcode is less sharp than the original, so print one and test-scan it.</p>
+<h3 data-hi="क्या लेबल पर लिखी कोई चीज़ बदलती है?">Is anything on the label changed?</h3>
+<p data-hi="नहीं। पता, बारकोड और ऑर्डर की जानकारी आपकी PDF से वैसी ही ली जाती है; सिर्फ़ कटाई के बाहर का हिस्सा छूटता है।">No. The address, barcode and order details are copied from your PDF as they are; only the area outside the cut is left out.</p>
 </div>
 <div class="box"><h2 data-hi="प्लेटफ़ॉर्म के हिसाब से लेबल क्रॉप">Label crop by marketplace</h2><p class="rel"><a href="flipkart-label-crop.html" data-hi="Flipkart लेबल क्रॉप">Flipkart label crop</a><a href="meesho-label-crop.html" data-hi="Meesho लेबल क्रॉप">Meesho label crop</a><a href="amazon-label-crop.html" data-hi="Amazon लेबल क्रॉप">Amazon label crop</a></p><p class="hint" data-hi="HisabLock का Flipkart, Meesho या Amazon से कोई संबंध नहीं है।">HisabLock is not connected with Flipkart, Meesho or Amazon.</p></div>
+<div class="box">
+<h2 style="font-size:19px;margin-bottom:8px" data-hi="Meesho सेटिंग आपका लेबल पन्ना कैसे पढ़ती है">How the Meesho setting reads your label page</h2>
+<p style="margin-top:8px" data-hi="Meesho के लेबल पन्ने पर शिपिंग लेबल ऊपर होता है और उसके नीचे टैक्स इनवॉइस शुरू होता है। Meesho सेटिंग हर पन्ने का टेक्स्ट पढ़कर Tax Invoice शीर्षक ढूँढती है और उसके ऊपर का सब कुछ रखती है। फिर बचे हिस्से के चारों ओर की सफ़ेद जगह काट देती है, ताकि लेबल के साथ ख़ाली काग़ज़ की पट्टी न छपे।">On a Meesho label page the shipping label sits on top and the tax invoice starts below it. The Meesho setting reads the text of each page, finds the Tax Invoice heading and keeps everything above it. It then trims the white margin around what is left, so the label does not print with a band of empty paper.</p>
+<p style="margin-top:8px" data-hi="यह इसलिए चलता है क्योंकि पैनल से डाउनलोड हुई PDF में असली टेक्स्ट होता है। स्कैन, स्क्रीनशॉट या फ़ोटो से बनी PDF में पढ़ने लायक टेक्स्ट नहीं होता। तब टूल हर खड़े पन्ने का ऊपरी आधा हिस्सा रखता है और बताता है कि इनवॉइस का शीर्षक नहीं मिला। ऐसे में प्रीव्यू ज़रूर देखें, और कटाई में लेबल का कोई हिस्सा छूटे तो खुद बॉक्स खींचें।">This works because the PDF downloaded from the panel contains real text. A scan, a screenshot or a photo turned into a PDF has no text to read. The tool then keeps the top half of each upright page and tells you the invoice heading was not found. Check the preview in that case, and draw your own box if part of the label is missed.</p>
+</div>
+<div class="box">
+<h2 style="font-size:19px;margin-bottom:8px" data-hi="Meesho सप्लायर के लिए सुझाव">Tips for Meesho suppliers</h2>
+<ul style="padding-left:20px;margin-top:8px">
+<li style="margin-bottom:6px" data-hi="PDF वैसी ही काटें जैसी सप्लायर पैनल से डाउनलोड हुई। जो फ़ाइल दोबारा PDF में प्रिंट की गई हो या चैट पर फ़ोटो की तरह भेजी गई हो, उसका टेक्स्ट और उसके साथ अपने आप होने वाली कटाई खो सकती है।">Crop the PDF exactly as downloaded from the supplier panel. A file that was printed to PDF again, or shared as an image on chat, can lose its text, and with it the automatic cut.</li>
+<li style="margin-bottom:6px" data-hi="अगर किसी लेबल पन्ने पर Tax Invoice शीर्षक मिलता ही नहीं, जैसे फ़ॉर्मैट बदलने के बाद, तो नतीजे की लाइन में चेतावनी आती है। पूरा बैच छापने से पहले प्रीव्यू देख लें।">If a label page has no Tax Invoice heading at all, for example after a format change, the result line shows a warning. Look at the preview before you print the whole batch.</li>
+<li style="margin-bottom:6px" data-hi="जिन पन्नों पर सिर्फ़ इनवॉइस है, यानी शीर्षक बिल्कुल ऊपर है, वे छोड़ दिए जाते हैं और उनकी गिनती नतीजे में दिखती है।">Pages that hold only an invoice, with the heading right at the top, are left out and counted in the result line.</li>
+<li style="margin-bottom:6px" data-hi="एक से ज़्यादा सप्लायर अकाउंट हों तो हर अकाउंट की फ़ाइल अलग बैच में काटें, ताकि हर लेबल का ढेर अपने पार्सल के साथ रहे।">If you ship from more than one supplier account, crop each account's file as its own batch, so each pile of labels stays with its own parcels.</li>
+</ul>
+</div>
 <p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
 </div>
 <footer>

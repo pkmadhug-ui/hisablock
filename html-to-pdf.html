@@ -45,6 +45,33 @@
 <p data-hi="PDF सेव करें दबाएँ, प्रिंटर में Save as PDF चुनें और सेव करें।">Press Save as PDF, then choose Save as PDF as the printer and press save.</p>
 <h3 data-hi="क्या मेरी फ़ाइलें अपलोड होती हैं?">Are my files uploaded?</h3>
 <p data-hi="नहीं। टूल आपके ब्राउज़र में चलता है और फ़ाइलें आपके डिवाइस पर रहती हैं।">No. The tool runs inside your browser and your files stay on your device.</p>
+<h3 data-hi="प्रीव्यू में मेरा logo नहीं दिख रहा। क्या करूँ?">My logo does not show in the preview. What can I do?</h3>
+<p data-hi="फ़ोटो शायद किसी web पते या कंप्यूटर की फ़ाइल से जुड़ी है। फ़ोटो को base64 data पते में बदलकर img के src में डालें और code फिर से चिपकाएँ। logo छोटा रखें, ताकि code बहुत लंबा न हो।">The picture is probably linked from a web address or a file on your computer. Turn the picture into a base64 data address, put it in the img src, and paste the code again. Keep the logo small so the code does not become huge.</p>
+<h3 data-hi="ब्राउज़र के मुक़ाबले मेरा font अलग क्यों दिखता है?">Why does my font look different from the live page?</h3>
+<p data-hi="web font डाउनलोड नहीं होते, इसलिए text आपके डिवाइस के किसी font में दिखता है। font की लिस्ट के आख़िर में sans-serif या serif लिखें, ताकि बदला हुआ font आपके सोचे font के क़रीब रहे।">Web fonts are not downloaded, so the text falls back to a font on your device. End your font list with sans-serif or serif, so the fallback stays close to what you planned.</p>
+<h3 data-hi="table की ग्रे border कैसे हटाएँ?">How do I remove the grey borders from my tables?</h3>
+<p data-hi="अपने style block में td के लिए border: none लिखें। आपकी style हमारी style के बाद आती है, इसलिए वही लागू होती है।">In your own style block, set border: none for td. Your styles come after ours, so they win.</p>
+<h3 data-hi="क्या मेरी HTML में हिंदी text चलेगा?">Will Hindi text in my HTML work?</h3>
+<p data-hi="हाँ, अगर फ़ाइल UTF-8 में सेव है और डिवाइस में देवनागरी font है। अगर अक्षर अजीब निशान बन जाएँ, तो editor में फ़ाइल को UTF-8 encoding में दोबारा सेव करें।">Yes, if the file is saved in UTF-8 and your device has a Devanagari font. If letters turn into odd symbols, save the file again with UTF-8 encoding in your editor.</p>
+</div>
+<div class="box">
+<h2 style="font-size:19px;margin-bottom:8px" data-hi="HTML से PDF किसे चाहिए">Who needs HTML to PDF</h2>
+<p style="margin-top:8px" data-hi="HTML वह code है जिससे web पेज और बहुत से ईमेल बनते हैं। आपके पास billing software का invoice या रसीद का template हो सकता है, HTML में बना resume, या कॉलेज का web प्रोजेक्ट जो PDF में जमा करना है। code चिपकाएँ या .html फ़ाइल चुनें, प्रीव्यू देखें, और ब्राउज़र का Save as PDF ऐसी फ़ाइल बनाता है जिसका text चुना और कॉपी किया जा सकता है।">HTML is the code behind web pages and many emails. You may have an invoice or receipt template from billing software, a resume built in HTML, or a college web project that must be submitted as PDF. Paste the code or choose the .html file, check the preview, and your browser's Save as PDF makes a file whose text can be selected and copied.</p>
+<p style="margin-top:8px" data-hi="सुरक्षा के लिए प्रीव्यू कोई script नहीं चलाता और इंटरनेट से कुछ नहीं लाता। आपके पेज पर इसका असर:">For safety, the preview runs no scripts and fetches nothing from the internet. This is what that means for your page:</p>
+<ul style="padding-left:20px;margin-top:8px">
+<li style="margin-bottom:6px" data-hi="जो आता है: text, heading, table, लिस्ट, element पर लिखी style, और उसी फ़ाइल के style block में लिखी CSS।">Kept: text, headings, tables, lists, inline styles, and CSS written in style blocks inside the same file.</li>
+<li style="margin-bottom:6px" data-hi="जो हटता है: JavaScript, iframe, embed किए object और बाहर की linked CSS फ़ाइल। script से बनने वाले पेज, जैसे Ctrl+S से सेव की गई कई नई वेबसाइट, ख़ाली या आधे दिख सकते हैं।">Removed: JavaScript, iframes, embedded objects and linked CSS files. Pages built by scripts, such as many modern sites saved with Ctrl+S, can come out blank or half empty.</li>
+<li style="margin-bottom:6px" data-hi="जो लोड नहीं होता: web पते से या फ़ाइल के पास वाले फ़ोल्डर से आने वाली फ़ोटो, Google Fonts जैसे web font, और @import से जुड़ी CSS। सिर्फ़ वही फ़ोटो दिखती है जो code के अंदर data: पते के रूप में लिखी हो।">Not loaded: pictures from web addresses or from a folder next to the file, web fonts such as Google Fonts, and CSS pulled in with @import. Only pictures written into the code as data: addresses appear.</li>
+<li style="margin-bottom:6px" data-hi="पन्ना A4 खड़ा होता है। पहले एक बुनियादी style लगती है (11 pt का आम font, table cell पर पतली ग्रे border), और आपकी अपनी CSS उसे बदल देती है।">The page is A4 portrait. A base style goes first (a common font at 11 pt, thin grey borders on table cells), and your own CSS overrides it.</li>
+</ul>
+</div>
+<div class="box">
+<h2 style="font-size:19px;margin-bottom:8px" data-hi="साफ़ PDF के लिए सुझाव">Tips for a tidy PDF</h2>
+<ul style="padding-left:20px;margin-top:8px">
+<li style="margin-bottom:6px" data-hi="invoice template में असली जैसा सैंपल डेटा भरें और प्रीव्यू में लंबे item नाम और बड़े total देखें। पतला column text को दो लाइन में तोड़ देता है।">For an invoice template, fill in realistic sample data and check long item names and big totals in the preview. A narrow column wraps text onto two lines.</li>
+<li style="margin-bottom:6px" data-hi="लेआउट लगभग 680 pixel चौड़ाई के लिए बनाएँ। इससे चौड़ा लेआउट दब जाता है या दाईं ओर कट जाता है।">Design for a width of about 680 pixels. Wider layouts get squeezed or cut off at the right edge.</li>
+<li style="margin-bottom:6px" data-hi="किसी जगह से नया पन्ना शुरू करना हो, तो उस element पर CSS break-before: page लगाएँ। table की row, अगर पन्ने में समा जाए, तो एक ही पन्ने पर पूरी रहती है।">To start a new page at a certain point, give that element the CSS break-before: page. Table rows are kept whole on one page where they fit.</li>
+</ul>
 </div>
 <p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
 </div>

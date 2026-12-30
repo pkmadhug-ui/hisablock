@@ -46,6 +46,32 @@
 <p data-hi="नहीं। पहले फ़ाइल खोलकर .docx या .xlsx में सेव करें।">No. Open the file and save it as .docx or .xlsx first.</p>
 <h3 data-hi="क्या मेरी फ़ाइलें अपलोड होती हैं?">Are my files uploaded?</h3>
 <p data-hi="नहीं। टूल आपके ब्राउज़र में चलता है और फ़ाइलें आपके डिवाइस पर रहती हैं।">No. The tool runs inside your browser and your files stay on your device.</p>
+<h3 data-hi="formula होते हुए भी कुछ cell ख़ाली क्यों दिखते हैं?">Some cells with formulas print empty. Why?</h3>
+<p data-hi="कुछ ऐप और वेबसाइट से बनी फ़ाइलों में सिर्फ़ formula होता है, उसका जवाब नहीं। फ़ाइल को Excel या Google Sheets में खोलकर दोबारा .xlsx में सेव करें और वह कॉपी कन्वर्ट करें।">Files made by some apps and websites store only the formula, not its answer. Open the file in Excel or Google Sheets, save it again as .xlsx, and convert that copy.</p>
+<h3 data-hi="मेरी रक़म से ₹ का निशान क्यों गायब है?">Why is the ₹ sign missing from my amounts?</h3>
+<p data-hi="cell के number format से आया ₹ कॉपी नहीं होता, सिर्फ़ नंबर आता है। अगर पढ़ने वाले को दिखना ज़रूरी है, तो ₹ को column की heading में लिखें, जैसे Amount (₹)।">A ₹ that comes from the cell's number format is not copied, only the number is. If the reader must see it, put ₹ in the column heading, such as Amount (₹).</p>
+<h3 data-hi="मेरा समय वाला column गलत क्यों छपा?">Why does my time column look wrong?</h3>
+<p data-hi="तारीख़ बिना समय के छपती है, और जिस cell में सिर्फ़ समय हो (जैसे 10:30 AM), वह सही नहीं छपता। कॉपी में ऐसे समय को आगे apostrophe लगाकर text की तरह टाइप करें, जैसे '10:30 AM।">Dates print without the time, and a cell that holds only a time, like 10:30 AM, does not print correctly. In a copy, type such times as text with an apostrophe in front, like '10:30 AM.</p>
+<h3 data-hi="क्या मैं सिर्फ़ एक शीट छाप सकता हूँ?">Can I print only one sheet?</h3>
+<p data-hi="सारी दिखने वाली शीट छपती हैं। कॉपी में बाक़ी शीट छिपा दें (शीट टैब पर right-click करके Hide), या प्रिंट स्क्रीन में Pages में सिर्फ़ ज़रूरी पन्नों के नंबर डालें।">All visible sheets print. Hide the other sheets in a copy (right-click the sheet tab and choose Hide), or type only the page numbers you need under Pages in the print screen.</p>
+</div>
+<div class="box">
+<h2 style="font-size:19px;margin-bottom:8px" data-hi="शीट को ऐसी PDF बनाएँ जिसे कोई भी पढ़ सके">Turn a sheet into a PDF anyone can read</h2>
+<p style="margin-top:8px" data-hi="दुकानदार और सेलर हिसाब Excel में रखते हैं, पर भेजना PDF में पड़ता है: CA के लिए महीने की बिक्री की लिस्ट, WhatsApp पर थोक ग्राहक के लिए रेट लिस्ट, या सोसाइटी नोटिस बोर्ड के लिए मेंटेनेंस लिस्ट। PDF हर फ़ोन पर एक जैसी खुलती है और कोई गलती से आँकड़ा नहीं बदल सकता। यह टूल .xlsx या .csv को ब्राउज़र में पढ़ता है, cell की values से सादी table बनाता है, और आपका ब्राउज़र उसे PDF में सेव करता है।">Shop owners and sellers keep accounts in Excel but often have to send them as PDF: a monthly sales list for the CA, a rate list for a wholesale buyer on WhatsApp, or a maintenance list for the society notice board. A PDF opens the same on every phone, and nobody can change a figure by mistake. This tool reads the .xlsx or .csv in your browser, builds a plain table from the cell values, and your browser saves that table as PDF.</p>
+<ul style="padding-left:20px;margin-top:8px">
+<li style="margin-bottom:6px" data-hi="हर दिखने वाली शीट नए पन्ने से शुरू होती है और ऊपर उसका नाम छपता है। छिपी हुई शीट छोड़ दी जाती हैं। हर शीट से 5,000 तक row पढ़ी जाती हैं।">Each visible sheet starts on a new page with its name on top. Hidden sheets are skipped. Up to 5,000 rows are read from each sheet.</li>
+<li style="margin-bottom:6px" data-hi="formula की जगह वह जवाब छपता है जो Excel ने आख़िरी बार फ़ाइल में सेव किया था।">Formulas print the answer Excel saved in the file last time, not the formula itself.</li>
+<li style="margin-bottom:6px" data-hi="तारीख़ दिन-महीना-साल में छपती है, जैसे 05-04-2026। comma वाले फ़ॉर्मेट में भारतीय तरीक़ा लगता है, यानी 125000 छपता है 1,25,000। नंबर cell में दाईं ओर, text बाईं ओर रहता है।">Dates print as day-month-year, such as 05-04-2026. Comma formats use Indian grouping, so 125000 prints as 1,25,000. Numbers sit on the right of the cell and text on the left.</li>
+<li style="margin-bottom:6px" data-hi="merge किए cell और आपकी column चौड़ाई बनी रहती है। bold, cell के रंग, आपकी लगाई border, chart और फ़ोटो नहीं आते; हर cell पर पतली ग्रे border लगती है।">Merged cells and your column widths are kept. Bold, cell colours, borders you drew, charts and pictures are not; every cell gets a thin grey border.</li>
+</ul>
+</div>
+<div class="box">
+<h2 style="font-size:19px;margin-bottom:8px" data-hi="साफ़ और पढ़ने लायक प्रिंट के लिए">For a clean, readable printout</h2>
+<ul style="padding-left:20px;margin-top:8px">
+<li style="margin-bottom:6px" data-hi="अगर कोई शीट लगभग दस आम column से चौड़ी है, तो पूरी PDF आड़ी (landscape) बनती है। फ़ाइल की कॉपी में वे column मिटा दें जिनकी पढ़ने वाले को ज़रूरत नहीं, क्योंकि छिपी हुई row और column भी छपती हैं।">If a sheet is wider than about ten normal columns, the whole PDF turns landscape. Delete columns the reader does not need in a copy of the file, because hidden rows and columns still print.</li>
+<li style="margin-bottom:6px" data-hi="heading वाली row सिर्फ़ एक बार, सबसे ऊपर छपती है, हर पन्ने पर नहीं। लंबी लिस्ट को छोटी शीटों में बाँट दें, हर एक की अपनी heading row के साथ।">The heading row prints once at the top, not on every page. Split a long list into smaller sheets, each with its own heading row.</li>
+<li style="margin-bottom:6px" data-hi="CSV को CSV UTF-8 में सेव करें, वरना ₹ और हिंदी text अजीब निशान बन सकते हैं। CSV की हर value text की तरह बाईं ओर छपती है, और column सिर्फ़ comma से अलग होते हैं, semicolon से नहीं।">Save CSV files as CSV UTF-8, or ₹ and Hindi text can turn into odd symbols. Every CSV value prints as text on the left, and only commas separate columns, not semicolons.</li>
+</ul>
 </div>
 <p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
 </div>

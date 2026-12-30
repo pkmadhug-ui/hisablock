@@ -44,6 +44,32 @@
 <p data-hi="नहीं। स्कैन एक फ़ोटो होती है, उसमें कॉपी करने लायक text नहीं होता।">No. A scan is a picture with no text to copy.</p>
 <h3 data-hi="क्या मेरी फ़ाइलें अपलोड होती हैं?">Are my files uploaded?</h3>
 <p data-hi="नहीं। टूल आपके ब्राउज़र में चलता है और फ़ाइलें आपके डिवाइस पर रहती हैं।">No. The tool runs inside your browser and your files stay on your device.</p>
+<h3 data-hi="Cr और Dr कैसे हटाएँ ताकि बैलेंस जोड़ा जा सके?">How do I remove Cr and Dr so the balance can be added?</h3>
+<p data-hi="पहले column की कॉपी बना लें, ताकि पता रहे कौन-सी row Dr थी। फिर Find and Replace से space के साथ Cr को ख़ाली से बदलें, और Dr के साथ भी यही करें। Excel आम तौर पर उन्हें नंबर बना देता है; अगर वे अब भी cell में बाईं ओर हैं, तो वे text ही हैं।">First copy the column, so you still know which rows were Dr. Then use Find and Replace to replace a space followed by Cr with nothing, and the same for Dr. Excel usually turns the cells into numbers; if they still sit on the left of the cell, they are text.</p>
+<h3 data-hi="मेरी बैंक स्टेटमेंट PDF खुलती क्यों नहीं?">Why will my bank statement PDF not open?</h3>
+<p data-hi="कई बैंक स्टेटमेंट पर पासवर्ड लगाते हैं, और उसका नियम हर बैंक का अलग होता है, इसलिए बैंक का ईमेल देखें। लॉक फ़ाइल यहाँ नहीं खुलती: उसे पासवर्ड से अपने PDF रीडर में खोलकर बिना पासवर्ड की कॉपी सेव करें और वह कन्वर्ट करें।">Many banks lock statements with a password, and the rule differs from bank to bank, so check the bank's email. A locked file cannot be opened here: open it with the password in your PDF reader, save a copy without the password, and convert that.</p>
+<h3 data-hi="तारीख़ ठीक से sort क्यों नहीं होती?">Why do the dates not sort properly?</h3>
+<p data-hi="तारीख़ text के रूप में आती है, इसलिए sort अक्षरों से होता है। उस column पर Data, Text to Columns चलाएँ और आख़िरी स्टेप में Date: DMY चुनें, तारीख़ असली तारीख़ बन जाएगी।">Dates come in as text, so sorting goes by characters. Run Data, Text to Columns on that column and choose Date: DMY in the last step to turn them into real dates.</p>
+</div>
+<div class="box">
+<h2 style="font-size:19px;margin-bottom:8px" data-hi="PDF से आँकड़े निकालना">Getting the numbers out of a PDF</h2>
+<p style="margin-top:8px" data-hi="बैंक स्टेटमेंट, लोन का repayment schedule, सप्लायर की रेट लिस्ट और GST purchase register अक्सर PDF में आते हैं। ख़र्च जोड़ने, EMI जाँचने या रेट मिलाने के लिए आँकड़े cell में चाहिए। यह टूल PDF का text पढ़ता है, हर लाइन में शब्दों की जगह से column पहचानता है और उन्हें .xlsx फ़ाइल में लिखता है।">Bank statements, loan repayment schedules, supplier rate lists and GST purchase registers often arrive as PDF. To add up expenses, check EMIs or compare rates, you need the figures in cells. This tool reads the text in the PDF, finds the columns from where words sit on each line, and writes them into an .xlsx file.</p>
+<ul style="padding-left:20px;margin-top:8px">
+<li style="margin-bottom:6px" data-hi="PDF का हर पन्ना अपनी अलग शीट बनता है, जिसका नाम Page 1, Page 2 वग़ैरह होता है।">Each PDF page becomes its own sheet, named Page 1, Page 2 and so on.</li>
+<li style="margin-bottom:6px" data-hi="सादी रक़में असली नंबर बनती हैं जिन्हें जोड़ा जा सकता है। भारतीय और विदेशी दोनों तरह के comma समझे जाते हैं, इसलिए 1,25,000.50 बनता है 125000.5।">Plain amounts become real numbers you can add up. Both Indian and western commas are understood, so 1,25,000.50 becomes 125000.5.</li>
+<li style="margin-bottom:6px" data-hi="नौ अंक से लंबे नंबर text रहते हैं, ताकि मोबाइल, खाता, Aadhaar और UPI reference नंबर 1.23E+11 जैसे न बनें। आगे शून्य वाले नंबर भी text रहते हैं।">Numbers longer than nine digits stay as text, so mobile, account, Aadhaar and UPI reference numbers do not turn into values like 1.23E+11. Numbers with leading zeros also stay as text.</li>
+<li style="margin-bottom:6px" data-hi="₹, Cr, Dr या bracket जैसे निशान वाली रक़में text रहती हैं। तारीख़ भी text रहती है।">Amounts with extra marks, such as ₹, Cr, Dr or brackets, stay as text. Dates stay as text too.</li>
+</ul>
+</div>
+<div class="box">
+<h2 style="font-size:19px;margin-bottom:8px" data-hi="शीट की जाँच और सुधार">Checking and fixing the sheet</h2>
+<ul style="padding-left:20px;margin-top:8px">
+<li style="margin-bottom:6px" data-hi="किसी column को SUM से जोड़ें और PDF में छपे total से मिलाएँ। फ़र्क़ हो तो कोई value गलत column में गई है या text रह गई है।">Add up a column with SUM and compare it with the total printed in the PDF. If they differ, a value landed in the wrong column or stayed as text.</li>
+<li style="margin-bottom:6px" data-hi="PDF में दो लाइन में लिखा विवरण दो row बन जाता है। दूसरी लाइन को ऊपर वाली row में जोड़ें और फ़ालतू row मिटा दें।">A description that wraps onto two lines in the PDF becomes two rows. Join the second line into the row above and delete the extra row.</li>
+<li style="margin-bottom:6px" data-hi="दाईं ओर सटी अलग-अलग लंबाई की रक़में दो पास-पास के column में बँट सकती हैं। नए column में =SUM(D2:E2) लिखकर नीचे तक कॉपी करें, सब एक column में आ जाएँगी।">Right-aligned amounts of different lengths can split into two neighbouring columns. In a new column, type =SUM(D2:E2) and copy it down to bring them back into one.</li>
+<li style="margin-bottom:6px" data-hi="PDF में बहुत पास-पास के दो column एक cell में जुड़ सकते हैं। उन्हें Data, Text to Columns से अलग करें।">Two columns that sit very close in the PDF may be joined in one cell. Split them with Data, Text to Columns.</li>
+<li style="margin-bottom:6px" data-hi="हर पन्ना अलग शीट है, इसलिए सब शीट की row एक शीट में कॉपी करें और दोहराई गई heading row मिटा दें।">Since each page is a separate sheet, copy the rows from all sheets into one, and delete the repeated heading rows.</li>
+</ul>
 </div>
 <p class="safe" data-hi="🛡️ आपकी फ़ाइलें आपके पास ही रहती हैं। कुछ अपलोड नहीं होता।">🛡️ Your files stay on your device. Nothing is uploaded.</p>
 </div>
